@@ -90,7 +90,7 @@ public final class WokBehavior implements StationBehavior {
     private final List<ItemStack> shownIngredients = new ArrayList<>();
     private final List<ItemStack> shownDishes = new ArrayList<>();
     private boolean shownSauced;
-    private int workTurn = Integer.MIN_VALUE;
+    private int workTurn;
     private float clock;
     /** The cook's hand on the wok: stroking while a button holds it, held by a click until the next. */
     private boolean stroking;
@@ -159,7 +159,6 @@ public final class WokBehavior implements StationBehavior {
 
     @Override
     public void onSceneReady(StationView view) {
-        workTurn = Integer.MIN_VALUE;
         shownIngredients.clear();
         shownDishes.clear();
         badge.ready(view);
@@ -213,9 +212,9 @@ public final class WokBehavior implements StationBehavior {
     @Override
     public void frame(StationView view, float dt) {
         clock += dt;
-        if (workTurn == Integer.MIN_VALUE) {
-            placeWok(view);
-        }
+        // Every frame: the scene stands as the block in the world and turns to the cook when the station opens; the wok stays as it
+        // stands in the world either way.
+        placeWok(view);
         WokAndBowlWok wok = wok(view);
         if (wok == null) {
             return;
