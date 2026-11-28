@@ -87,6 +87,12 @@ public final class BoardTests {
         helper.runAfterDelay(4, () -> chopFrom(helper, setup, mark + 1, strokes, then));
     }
 
+    /** How many of {@code item} lie finished on the board, as a dish made there lies until it is taken. */
+    private static int lying(Setup setup, Item item) {
+        List<ItemStack> items = setup.board.items();
+        return items.size() == 1 && items.get(0).is(item) ? items.get(0).getCount() : 0;
+    }
+
     private static int count(Player player, Item item) {
         int count = 0;
         for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
@@ -180,7 +186,10 @@ public final class BoardTests {
         });
     }
 
-    /** Three layers of wheat, a batch each: they make the chicken nest by themselves, as many times as they lie, to the cook. */
+    /**
+     * Three layers of wheat, a batch each: they make the chicken nest by themselves, as many times as they lie, and the nests lie on the
+     * board (Hands-On Delight's board); a click takes them to the cook, and so does the next layer laid while they lie there.
+     */
     public static void layersMakeTheirDishRoundAfterRound(GameTestHelper helper) {
         if (withoutBoard(helper)) {
             return;
@@ -190,8 +199,19 @@ public final class BoardTests {
             place(setup, new ItemStack(Items.WHEAT, 5));
         }
         Item nest = farmCharm("chicken_nest");
-        helper.assertTrue(count(setup.cook, nest) == 10, "five rounds of two nests each went to the cook, got " + count(setup.cook, nest));
-        helper.assertTrue(setup.board.items().isEmpty(), "the layers were used up");
+        helper.assertTrue(lying(setup, nest) == 10, "five rounds of two nests each lie on the board, it holds " + setup.board.items());
+        helper.assertTrue(count(setup.cook, nest) == 0, "nothing went to the cook before it was taken");
+        setup.cook.inventoryMenu.setCarried(ItemStack.EMPTY);
+        setup.logic.onCustomAction(setup.station, setup.cook, CuttingBoardStation.ACTION_TAKE, new CompoundTag());
+        helper.assertTrue(count(setup.cook, nest) == 10 && setup.board.items().isEmpty(), "a click took the ten nests to the cook");
+        for (int i = 0; i < 3; i++) {
+            place(setup, new ItemStack(Items.WHEAT, 1));
+        }
+        helper.assertTrue(lying(setup, nest) == 2, "a round more lies there, it holds " + setup.board.items());
+        place(setup, new ItemStack(Items.WHEAT, 1));
+        helper.assertTrue(count(setup.cook, nest) == 12, "the next layer sent the nests lying there to the cook, got " + count(setup.cook, nest));
+        helper.assertTrue(setup.board.items().size() == 1 && setup.board.items().get(0).is(Items.WHEAT), "and lies there itself, "
+                + setup.board.items());
         helper.succeed();
     }
 
@@ -207,7 +227,7 @@ public final class BoardTests {
         place(setup, new ItemStack(Items.STRING, 2));
         place(setup, new ItemStack(farmCharm("barley"), 2));
         place(setup, new ItemStack(Items.STRING, 2));
-        helper.assertTrue(count(setup.cook, farmCharm("rope")) == 12, "two rounds of six rope, got " + count(setup.cook, farmCharm("rope")));
+        helper.assertTrue(lying(setup, farmCharm("rope")) == 12, "two rounds of six rope lie on the board, it holds " + setup.board.items());
         helper.succeed();
     }
 
@@ -264,9 +284,7 @@ public final class BoardTests {
                 setup.cook.inventoryMenu.setCarried(ItemStack.EMPTY);
             }
             Item dish = corn(laid.dish());
-            helper.assertTrue(count(setup.cook, dish) == 1, laid.dish() + " is made and goes to the cook, got " + count(setup.cook, dish)
-                    + ", the board holds " + setup.board.items());
-            helper.assertTrue(setup.board.items().isEmpty(), laid.dish() + ": the layers were used up");
+            helper.assertTrue(lying(setup, dish) == 1, laid.dish() + " is made and lies on the board, it holds " + setup.board.items());
         }
         helper.setBlock(AT, Blocks.AIR);
         helper.succeed();

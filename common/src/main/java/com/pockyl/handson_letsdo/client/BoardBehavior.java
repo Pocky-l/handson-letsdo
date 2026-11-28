@@ -259,7 +259,8 @@ public final class BoardBehavior implements StationBehavior {
                 gap = 0.0F;
                 opening = true;
             }
-            boolean landed = !quiet && !onBoard.isEmpty() && Arrays.stream(shownLayers).allMatch(ItemStack::isEmpty)
+            // Put down by a hand, not made of the layers (the dish pops up by itself) nor what is left after a cut.
+            boolean landed = !quiet && Float.isNaN(melting) && !onBoard.isEmpty() && Arrays.stream(shownLayers).allMatch(ItemStack::isEmpty)
                     && (shownItem.isEmpty() || ItemStack.isSameItemSameComponents(onBoard, shownItem) && onBoard.getCount() > shownItem.getCount());
             shownItem = onBoard.copy();
             shownCuts = cuts;
@@ -321,7 +322,9 @@ public final class BoardBehavior implements StationBehavior {
             });
         }
         float lastLanded = landing > 0 ? (landing - 1) * LAYER_STAGGER + PLAYER_LAND_TIME : 0.0F;
-        if (!layers.isEmpty()) {
+        // While the layers turn into their dish they are the animation's: the state can still show the layers before the last one
+        // went on (the dish's word comes before the state), and the last one would never sink.
+        if (!layers.isEmpty() && Float.isNaN(melting)) {
             lastLayers.clear();
             layers.forEach(layer -> lastLayers.add(layer.copy()));
         }
@@ -861,7 +864,8 @@ public final class BoardBehavior implements StationBehavior {
             ItemStack made = new ItemStack(item);
             return new StepBadge.Step(made, null, false, 0, rounds * each, Float.NaN, 0, false, made.getHoverName());
         }
-        if (shownItem.isEmpty()) {
+        if (shownItem.isEmpty() || FarmCharmBoard.work(view.level(), shownItem) == FarmCharmBoard.Work.NONE) {
+            // A dish made here waits to be taken: it needs no tool.
             return null;
         }
         Optional<ItemStack> tool = tool(view);
@@ -1106,6 +1110,10 @@ public final class BoardBehavior implements StationBehavior {
         }
         float arrive = arrive(view, made);
         melting = arrive + MELT_TIME + POP_TIME;
+        // The dish (an item lying flat or a block standing) waits unseen until it pops up.
+        for (String node : List.of("item", "item_block")) {
+            view.node(node).ifPresent(item -> item.scaleTo(0.0F, 0.0F));
+        }
         view.node("pile").ifPresent(pile -> pile.setVisible(false));
         if (arrive > 0.0F) {
             after(arrive, () -> pop(view, dish));
@@ -1147,7 +1155,7 @@ public final class BoardBehavior implements StationBehavior {
         return landed;
     }
 
-    /** The layers sink into each other, the dish pops up in their place and rises off to the cook. */
+    /** The layers sink into each other and the dish pops up in their place, where it lies until the cook takes it. */
     private void pop(StationView view, ItemStack dish) {
         for (int i = 0; i < lastLayers.size(); i++) {
             int index = i;
@@ -1159,20 +1167,16 @@ public final class BoardBehavior implements StationBehavior {
                 node.moveTo(x, y, z, MELT_TIME);
             });
         }
-        if (!dish.isEmpty()) {
-            after(MELT_TIME, () -> ghost(view, dish, ITEM_SIZE).ifPresent(node -> {
-                float y = rise(dish);
-                node.moveTo(0.0F, y, 0.0F, 0.0F);
-                node.scaleTo(0.3F, 0.0F);
-                node.scaleTo(ItemVoxels.icon(dish).isPresent() ? 1.0F : BLOCK_SCALE, POP_TIME);
-                node.hopTo(0.0F, y, 0.0F, POP_HEIGHT, POP_TIME);
-                after(POP_TIME, () -> {
-                    node.moveTo(0.0F, y + LIFT_HEIGHT + 1.0F, 0.0F, AWAY_TIME);
-                    node.scaleTo(0.0F, AWAY_TIME);
-                });
-                after(POP_TIME + AWAY_TIME, () -> node.setVisible(false));
-            }));
-        }
+        // Known by the dish's word, not by the state, which may come a tick later.
+        boolean flat = dish.isEmpty() ? ItemVoxels.icon(shownItem).isPresent() : ItemVoxels.icon(dish).isPresent();
+        // It rises out of the stack while the stack still sinks, so the board is never bare between them.
+        after(MELT_TIME * 0.5F, () -> view.node(flat ? "item" : "item_block").ifPresent(item -> {
+            item.scaleTo(0.3F, 0.0F);
+            item.scaleTo(1.0F, POP_TIME);
+            item.hopTo(0.0F, flat ? pileLift() : 0.0F, 0.0F, POP_HEIGHT, POP_TIME);
+        }));
+        // A stack of dishes shows its pile once the layers under it are gone.
+        after(MELT_TIME + POP_TIME, () -> view.node("pile").ifPresent(pile -> pile.setVisible(shownItem.getCount() > 1 && flat)));
         Vector3f middle = new Vector3f(middleX, TOP + 1.0F, middleZ);
         view.spawnParticles(DiegesisParticles.DUST, middle, new Vector3f(0.0F, 3.0F, 0.0F), 2.5F, 12, CHAFF);
         view.spawnParticles(DiegesisParticles.GLINT, middle, new Vector3f(0.0F, 2.0F, 0.0F), 2.0F, 5, 0xFFFFE9A0);

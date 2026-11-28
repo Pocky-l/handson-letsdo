@@ -73,7 +73,7 @@ public final class BoardLogic implements StationLogic {
 
             @Override
             public ItemStack get(int index) {
-                return onBoard(station.level());
+                return lying(station.level());
             }
 
             @Override
@@ -135,9 +135,27 @@ public final class BoardLogic implements StationLogic {
         return items.size() == 1 && FarmCharmBoard.work(level, items.get(0)) != FarmCharmBoard.Work.NONE ? items.get(0) : ItemStack.EMPTY;
     }
 
-    /** The layers of the dish being put together, bottom first; none while something lies to be cut. */
+    /**
+     * What lies on the board as one thing: food to be cut, or something finished that no dish starts with, as the dishes made here lie
+     * until the cook takes them (Hands-On Delight's board).
+     */
+    private ItemStack lying(Level level) {
+        ItemStack toCut = onBoard(level);
+        if (!toCut.isEmpty()) {
+            return toCut;
+        }
+        List<ItemStack> items = board.items();
+        return items.size() == 1 && !FarmCharmBoard.accepts(level, items) ? items.get(0) : ItemStack.EMPTY;
+    }
+
+    /** Something finished lying on the board: a dish made here, waiting for the cook. */
+    private ItemStack done(Level level) {
+        return onBoard(level).isEmpty() ? lying(level) : ItemStack.EMPTY;
+    }
+
+    /** The layers of the dish being put together, bottom first; none while something lies there whole. */
     private List<ItemStack> layers(Level level) {
-        return onBoard(level).isEmpty() ? board.items() : List.of();
+        return lying(level).isEmpty() ? board.items() : List.of();
     }
 
     /** The layers as the clients have them in the station's slots, bottom first. */
@@ -248,9 +266,14 @@ public final class BoardLogic implements StationLogic {
             return;
         }
         Level level = station.level();
+        boolean workable = FarmCharmBoard.work(level, carried) != FarmCharmBoard.Work.NONE;
+        ItemStack done = done(level);
+        if (!done.isEmpty() && (workable || FarmCharmBoard.accepts(level, List.of(carried)))) {
+            // The dish made before goes to the cook, lifted off for everybody to see, and the board is free for what comes now.
+            clear(station, player, done);
+        }
         List<ItemStack> layers = layers(level);
         ItemStack onBoard = onBoard(level);
-        boolean workable = FarmCharmBoard.work(level, carried) != FarmCharmBoard.Work.NONE;
         if (layers.isEmpty() && !onBoard.isEmpty() && !ItemStack.isSameItemSameComponents(onBoard, carried)
                 && FarmCharmBoard.accepts(level, List.of(onBoard, carried))) {
             // What lay there to be cut is the start of a dish this one goes on: it becomes its first layer, a batch of it at most.
@@ -500,7 +523,7 @@ public final class BoardLogic implements StationLogic {
             give(player, taken);
             return;
         }
-        ItemStack onBoard = onBoard(level);
+        ItemStack onBoard = lying(level);
         if (!onBoard.isEmpty()) {
             ItemStack taken = onBoard.copy();
             setOnBoard(ItemStack.EMPTY);
@@ -519,9 +542,17 @@ public final class BoardLogic implements StationLogic {
         }
     }
 
+    /** What lay finished on the board goes to the cook, lifted off for everybody to see. */
+    private void clear(StationContext station, Player player, ItemStack done) {
+        ItemStack taken = done.copy();
+        board.setItems(List.of());
+        taken(station, taken, -1, false);
+        give(player, taken);
+    }
+
     /**
-     * The layers become their dish, round after round, as many times as the thinnest layer allows; the dishes and what is left of the
-     * layers go to the cook.
+     * The layers become their dish, round after round, as many times as the thinnest layer allows; the dishes lie on the board, a stack
+     * at most, as Hands-On Delight's do, and what is left of the layers (and dishes past a stack) goes to the cook.
      */
     private void assemble(StationContext station, Player player) {
         Level level = station.level();
@@ -553,9 +584,20 @@ public final class BoardLogic implements StationLogic {
                 left.add(layer.copyWithCount(layer.getCount() - count));
             }
         });
-        board.setItems(List.of());
         left.forEach(rest -> give(player, rest));
-        made.forEach(result -> give(player, result));
+        ItemStack lies = ItemStack.EMPTY;
+        for (ItemStack result : made) {
+            int there = lies.isEmpty() ? Math.min(result.getCount(), result.getMaxStackSize())
+                    : ItemStack.isSameItemSameComponents(lies, result) ? Math.min(result.getCount(), lies.getMaxStackSize() - lies.getCount()) : 0;
+            if (there > 0) {
+                lies = lies.isEmpty() ? result.copyWithCount(there) : lies.copyWithCount(lies.getCount() + there);
+                result.shrink(there);
+            }
+            give(player, result);
+        }
+        board.setItems(lies.isEmpty() ? List.of() : List.of(lies));
+        cutting = onBoard(level).copyWithCount(1);
+        restart(station);
         level.playSound(null, station.pos(), SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
         station.effect(CuttingBoardStation.EFFECT_ASSEMBLED, "item", how);
     }
@@ -666,6 +708,10 @@ public final class BoardLogic implements StationLogic {
         }
         for (int[] removal : removals) {
             inventory.removeItem(removal[0], 1);
+        }
+        ItemStack done = done(level);
+        if (!done.isEmpty()) {
+            clear(station, player, done);
         }
         if (!onBoard.isEmpty()) {
             ItemStack rest = onBoard.copyWithCount(onBoard.getCount() - layers.get(0).getCount());
