@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Cutting board: the last layer of a dish no longer stays behind and then vanishes when the dish is made; every layer sinks into it.
 - Wok: opening it no longer turns its handles towards you; it stays the way it stands.
+- Fabric: the game no longer crashes with [HerbalBrews](https://www.curseforge.com/minecraft/mc-mods/lets-do-herbal-brews) on a Fabric Loader older than 0.19.4.
 
 ## [1.3.0+1.21.1] - 2026-11-28
 ### Added
