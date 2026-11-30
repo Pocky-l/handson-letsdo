@@ -310,6 +310,16 @@ public final class FabricStationTests implements FabricGameTest {
     }
 
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void theStovesOwnToolsKeepTheirUse(GameTestHelper helper) {
+        StoveTests.theStovesOwnToolsKeepTheirUse(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void candlelightsStoveKeepsItsOwnTools(GameTestHelper helper) {
+        StoveTests.theStovesOwnToolsKeepTheirUse(helper, StoveTests.CANDLELIGHT);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
     public void theStovesDataStaysSmall(GameTestHelper helper) {
         StoveTests.theStovesDataStaysSmall(helper);
     }

@@ -10,11 +10,14 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -189,6 +192,35 @@ public final class StoveTests {
         setup.logic.onOpen(setup.station, player);
         helper.assertTrue(player.getUUID().equals(BlockOwner.get(setup.stove.blockEntity())), "the stove is told who cooks at it");
         helper.assertTrue(OvenLogic.isOpen(setup.station), "the mouth opens for a cook who comes to a stove where nothing bakes");
+        helper.succeed();
+    }
+
+    /**
+     * What Farm &amp; Charm's stove has a use for keeps that use: a flint and steel or a fire charge lights it, a water bucket, a
+     * water bottle or a shovel puts it out. An empty hand and what a cook carries (fuel, bread) open the station.
+     */
+    public static void theStovesOwnToolsKeepTheirUse(GameTestHelper helper) {
+        theStovesOwnToolsKeepTheirUse(helper, FARM_AND_CHARM);
+    }
+
+    public static void theStovesOwnToolsKeepTheirUse(GameTestHelper helper, Under under) {
+        if (without(helper, under)) {
+            return;
+        }
+        Setup setup = stove(helper, under);
+        BlockPos pos = setup.station.pos();
+        BlockState state = helper.getLevel().getBlockState(pos);
+        Player cook = helper.makeMockPlayer(GameType.SURVIVAL);
+        for (ItemStack held : List.of(ItemStack.EMPTY, new ItemStack(Items.COAL), new ItemStack(Items.BREAD))) {
+            cook.setItemInHand(InteractionHand.MAIN_HAND, held);
+            helper.assertTrue(under.type().openCondition().test(cook, pos, state), held + " opens the station");
+        }
+        for (ItemStack held : List.of(new ItemStack(Items.FLINT_AND_STEEL), new ItemStack(Items.FIRE_CHARGE),
+                new ItemStack(Items.WATER_BUCKET), PotionContents.createItemStack(Items.POTION, Potions.WATER),
+                new ItemStack(Items.IRON_SHOVEL))) {
+            cook.setItemInHand(InteractionHand.MAIN_HAND, held);
+            helper.assertFalse(under.type().openCondition().test(cook, pos, state), held + " keeps the stove's own use");
+        }
         helper.succeed();
     }
 

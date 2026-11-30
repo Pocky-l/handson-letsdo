@@ -305,6 +305,16 @@ public final class ModGameTests {
     }
 
     @GameTest(template = "room")
+    public static void theStovesOwnToolsKeepTheirUse(GameTestHelper helper) {
+        StoveTests.theStovesOwnToolsKeepTheirUse(helper);
+    }
+
+    @GameTest(template = "room")
+    public static void candlelightsStoveKeepsItsOwnTools(GameTestHelper helper) {
+        StoveTests.theStovesOwnToolsKeepTheirUse(helper, StoveTests.CANDLELIGHT);
+    }
+
+    @GameTest(template = "room")
     public static void theStovesDataStaysSmall(GameTestHelper helper) {
         StoveTests.theStovesDataStaysSmall(helper);
     }

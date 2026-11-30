@@ -1,9 +1,18 @@
 package com.pockyl.handson_letsdo.station;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.FireChargeItem;
+import net.minecraft.world.item.FlintAndSteelItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.state.BlockState;
 
 import com.pockyl.diegesis.api.Diegesis;
@@ -148,8 +157,20 @@ public final class OvenStation {
         }
     }
 
-    /** Sneaking keeps the stove's own use, its menu. A stove that is not the one this mod knows keeps its menu too. */
+    /**
+     * Sneaking keeps the stove's own use, its menu. A stove that is not the one this mod knows keeps its menu too, and so does
+     * what the stove itself has a use for: a flint and steel or a fire charge lights it, a water bucket, a water bottle or a
+     * shovel puts it out.
+     */
     private static boolean opensStove(Player player, BlockPos pos, BlockState state) {
-        return !player.isSecondaryUseActive() && FarmCharmStove.of(player.level().getBlockEntity(pos)) != null;
+        return !player.isSecondaryUseActive() && !stoveUses(player.getMainHandItem())
+                && FarmCharmStove.of(player.level().getBlockEntity(pos)) != null;
+    }
+
+    /** What Farm &amp; Charm's stove does something with when it is used on it (its {@code useItemOn}). */
+    private static boolean stoveUses(ItemStack held) {
+        Item item = held.getItem();
+        return item instanceof FlintAndSteelItem || item instanceof FireChargeItem || item instanceof ShovelItem
+                || held.is(Items.WATER_BUCKET) || held.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(Potions.WATER);
     }
 }
