@@ -106,11 +106,15 @@ public final class KettleStation {
     public static final ResourceLocation EFFECT_POURED = HandsOnLetsDo.id("kettle_poured");
     /** Played for everybody who sees it: a bottle is brewed and filled at the spout. Data: {@link #VESSEL}, the drink; {@link #COUNT}. */
     public static final ResourceLocation EFFECT_BREWED = HandsOnLetsDo.id("kettle_brewed");
-    /** Played for everybody who sees it: drinks poured at the spout. Data: {@link #VESSEL}, the drink; {@link #COUNT}. */
+    /**
+     * Played for everybody who sees it: drinks poured at the spout. Data: {@link #VESSEL}, the drink; {@link #CONTAINER}, what it was
+     * poured into; {@link #COUNT}.
+     */
     public static final ResourceLocation EFFECT_DRAWN = HandsOnLetsDo.id("kettle_drawn");
     /** Played for everybody who sees it: the kettle burned one of what feeds its heat. */
     public static final ResourceLocation EFFECT_FLARED = HandsOnLetsDo.id("kettle_flared");
     public static final String VESSEL = "vessel";
+    public static final String CONTAINER = "container";
     public static final String COUNT = "count";
     public static final String MOUTH = "mouth";
     public static final String SPOUT = "spout";

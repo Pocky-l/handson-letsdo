@@ -6,7 +6,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -255,9 +254,10 @@ public final class CauldronLogic implements StationLogic {
             }
         }
         ItemStack bottles = from >= 0 ? player.getInventory().getItem(from) : player.inventoryMenu.getCarried();
-        if (last < 0 || !bottles.is(Items.GLASS_BOTTLE)) {
+        if (last < 0 || !HerbalTeas.isContainer(bottles)) {
             return;
         }
+        ItemStack bottle = bottles.copyWithCount(1);
         bottles.shrink(1);
         boolean emptied = bottles.isEmpty();
         if (emptied) {
@@ -270,7 +270,9 @@ public final class CauldronLogic implements StationLogic {
         ItemStack potion = cauldron.container().removeItemNoUpdate(last);
         cauldron.container().setItem(last, ItemStack.EMPTY);
         cauldron.container().setChanged();
-        station.effect(CauldronStation.EFFECT_DRAWN, CauldronStation.MOUTH, about(potion));
+        CompoundTag data = about(potion);
+        data.putString(CauldronStation.CONTAINER, BuiltInRegistries.ITEM.getKey(bottle.getItem()).toString());
+        station.effect(CauldronStation.EFFECT_DRAWN, CauldronStation.MOUTH, data);
         give(player, potion, emptied ? from : ANYWHERE);
     }
 

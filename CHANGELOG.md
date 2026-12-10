@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Fixed
 - The bamboo steamer on [Wok & Bowl](https://www.curseforge.com/minecraft/mc-mods/lets-do-wok-bowl)'s wok is seen again: it was there and worked, but was not drawn.
+- [HerbalBrews](https://www.curseforge.com/minecraft/mc-mods/lets-do-herbal-brews)' tea kettle takes cups and other containers that mods and packs brew its drinks into, not only glass bottles: it brews for them, and its drinks are poured into what their recipe asks for. The brewing cauldron takes them too.
 
 ## [1.3.3+1.21.1] - 2026-12-10
 ### Changed

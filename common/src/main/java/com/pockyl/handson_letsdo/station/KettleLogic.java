@@ -5,6 +5,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -376,9 +377,10 @@ public final class KettleLogic implements StationLogic {
     }
 
     /**
-     * Drinks poured at the spout: into the glass bottle on the cursor, or in inventory slot {@code from}, or ({@link #ANYWHERE}) the
-     * first in the inventory; one, or with {@code all} as many as wait and there are bottles there. Each drink goes back where its
-     * bottle came from while that is free, else into the inventory. Everybody sees them poured.
+     * Drinks poured at the spout: into the glass bottle (or what else the drink's recipe asks for) on the cursor, or in inventory
+     * slot {@code from}, or ({@link #ANYWHERE}) the first in the inventory; one, or with {@code all} as many as wait and there are
+     * bottles there. Each drink goes back where its bottle came from while that is free, else into the inventory. Everybody sees
+     * them poured.
      */
     private void draw(StationContext station, Player player, boolean all, int from) {
         KettleDrinks drinks = kettle.drinks();
@@ -388,18 +390,20 @@ public final class KettleLogic implements StationLogic {
         Inventory inventory = player.getInventory();
         int poured = 0;
         ItemStack kind = drinks.handson$waiting().copyWithCount(1);
+        Item container = Items.GLASS_BOTTLE;
         while (!drinks.handson$waiting().isEmpty() && (all || poured == 0)) {
             int slot = from;
             if (from == ANYWHERE) {
-                slot = bottleSlot(inventory);
+                slot = bottleSlot(inventory, kind);
                 if (slot < 0) {
                     break;
                 }
             }
             ItemStack bottles = slot >= 0 ? inventory.getItem(slot) : player.inventoryMenu.getCarried();
-            if (!bottles.is(Items.GLASS_BOTTLE)) {
+            if (!HerbalTeas.fills(teas, kind, bottles)) {
                 break;
             }
+            container = bottles.getItem();
             bottles.shrink(1);
             boolean emptied = bottles.isEmpty();
             if (emptied) {
@@ -417,19 +421,20 @@ public final class KettleLogic implements StationLogic {
         if (poured > 0) {
             CompoundTag data = new CompoundTag();
             data.putString(KettleStation.VESSEL, BuiltInRegistries.ITEM.getKey(kind.getItem()).toString());
+            data.putString(KettleStation.CONTAINER, BuiltInRegistries.ITEM.getKey(container).toString());
             data.putInt(KettleStation.COUNT, poured);
             station.effect(KettleStation.EFFECT_DRAWN, KettleStation.SPOUT, data);
             waitingBefore = kettle.waiting().getCount();
         }
     }
 
-    /** The inventory slot of the first glass bottle, the selected one first; -1 for none. */
-    private static int bottleSlot(Inventory inventory) {
-        if (inventory.getSelected().is(Items.GLASS_BOTTLE)) {
+    /** The inventory slot of the first glass bottle, or whatever else {@code drink} is poured into, the selected one first; -1 for none. */
+    private int bottleSlot(Inventory inventory, ItemStack drink) {
+        if (HerbalTeas.fills(teas, drink, inventory.getSelected())) {
             return inventory.selected;
         }
         for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
-            if (inventory.getItem(slot).is(Items.GLASS_BOTTLE)) {
+            if (HerbalTeas.fills(teas, drink, inventory.getItem(slot))) {
                 return slot;
             }
         }

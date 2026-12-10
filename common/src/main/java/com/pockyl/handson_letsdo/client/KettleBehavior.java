@@ -298,9 +298,9 @@ public final class KettleBehavior implements StationBehavior {
         return !view.isInUse() && DiegesisClient.isSceneDrawn(view.pos()) && (lid > 0.0F || cups.busy());
     }
 
-    /** What the inventory at the kettle shows: water, glass bottles, what feeds the heat and what some drink is made of. */
+    /** What the inventory at the kettle shows: water, bottles (and what else drinks are poured into), what feeds the heat and what some drink is made of. */
     private boolean usable(ItemStack stack) {
-        return HerbalTeas.waterOf(stack) > 0 || stack.is(Items.GLASS_BOTTLE) || KettleStation.isEmber(stack)
+        return HerbalTeas.waterOf(stack) > 0 || HerbalTeas.isContainer(stack) || KettleStation.isEmber(stack)
                 || teas.stream().anyMatch(tea -> tea.ingredients().stream().anyMatch(ingredient -> ingredient.test(stack)));
     }
 
@@ -322,9 +322,9 @@ public final class KettleBehavior implements StationBehavior {
         } else if (click.button() == 0 && click.node().equals("lid")) {
             toggleLid(view);
         } else if (click.button() == 0 && click.node().equals("spout")) {
-            // An empty hand fills a glass bottle from the inventory.
+            // An empty hand fills a bottle from the inventory.
             LocalPlayer player = Minecraft.getInstance().player;
-            int slot = player == null ? -1 : glassSlot(player.getInventory());
+            int slot = player == null ? -1 : bottleSlot(player.getInventory());
             if (slot >= 0 && !waiting.isEmpty()) {
                 draw(view, player.getInventory().getItem(slot), false, false);
             }
@@ -367,13 +367,13 @@ public final class KettleBehavior implements StationBehavior {
         cups.pour(view, poured, waiting.copyWithCount(1), null, waitingColor, fromHand, all);
     }
 
-    /** The inventory slot of the first glass bottle, the one in hand first; -1 for none. */
-    private static int glassSlot(Inventory inventory) {
-        if (inventory.getSelected().is(Items.GLASS_BOTTLE)) {
+    /** The inventory slot of the first bottle (or what else the drink is poured into), the one in hand first; -1 for none. */
+    private int bottleSlot(Inventory inventory) {
+        if (HerbalTeas.fills(teas, waiting, inventory.getSelected())) {
             return inventory.selected;
         }
         for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
-            if (inventory.getItem(slot).is(Items.GLASS_BOTTLE)) {
+            if (HerbalTeas.fills(teas, waiting, inventory.getItem(slot))) {
                 return slot;
             }
         }
@@ -413,7 +413,7 @@ public final class KettleBehavior implements StationBehavior {
             return true;
         }
         if ("spout".equals(node)) {
-            if (stack.is(Items.GLASS_BOTTLE) && !waiting.isEmpty() && button == 0) {
+            if (button == 0 && HerbalTeas.fills(teas, waiting, stack)) {
                 draw(view, stack, true, shift);
             }
             return true;
@@ -456,7 +456,8 @@ public final class KettleBehavior implements StationBehavior {
             Item drink = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(data.getString(KettleStation.VESSEL)));
             if (drink != null && drink != Items.AIR) {
                 ItemStack made = new ItemStack(drink);
-                cups.served(new ItemStack(Items.GLASS_BOTTLE), made, null, 0xFF000000 | FoodColors.main(made), data.getInt(KettleStation.COUNT));
+                Item container = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(data.getString(KettleStation.CONTAINER)));
+                cups.served(new ItemStack(container == Items.AIR ? Items.GLASS_BOTTLE : container), made, null, 0xFF000000 | FoodColors.main(made), data.getInt(KettleStation.COUNT));
             }
         } else if (KettleStation.EFFECT_FLARED.equals(effect)) {
             // The kettle burned one of what feeds its heat: it flares at its foot.
@@ -1007,8 +1008,8 @@ public final class KettleBehavior implements StationBehavior {
             return new StepBadge.Step(tea, null, false, ready, 1, progress, seconds, false, tip);
         }
         if (servings > 0) {
-            boolean noBottle = StepBadge.lacks(stack -> stack.is(Items.GLASS_BOTTLE));
-            return new StepBadge.Step(new ItemStack(Items.GLASS_BOTTLE), null, noBottle, servings, 0, 1.0F, 0, false, dish.getHoverName());
+            boolean noBottle = StepBadge.lacks(stack -> HerbalTeas.fills(teas, dish, stack));
+            return new StepBadge.Step(HerbalTeas.container(teas, dish), null, noBottle, servings, 0, 1.0F, 0, false, dish.getHoverName());
         }
         return null;
     }

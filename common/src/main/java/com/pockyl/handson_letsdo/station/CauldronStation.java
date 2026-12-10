@@ -106,6 +106,7 @@ public final class CauldronStation {
     /** Played for everybody who sees it: the flask was filled at the cauldron. Data: {@link #COLOR}. */
     public static final ResourceLocation EFFECT_TAKEN = HandsOnLetsDo.id("cauldron_taken");
     public static final String ITEM = "item";
+    public static final String CONTAINER = "container";
     public static final String MOUTH = "mouth";
 
     public static final Supplier<Block> CAULDRON = () -> BuiltInRegistries.BLOCK.get(Cauldron.BLOCK);

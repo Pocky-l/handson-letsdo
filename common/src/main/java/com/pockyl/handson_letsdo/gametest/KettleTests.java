@@ -1,6 +1,11 @@
 package com.pockyl.handson_letsdo.gametest;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.GameType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -21,6 +26,8 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
 import com.pockyl.diegesis.api.Diegesis;
 import com.pockyl.diegesis.api.state.SlotRef;
 import com.pockyl.handson_letsdo.Cookable;
@@ -33,7 +40,9 @@ import com.pockyl.handson_letsdo.station.KettleStation;
 import com.pockyl.handson_letsdo.station.Tea;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The tea kettle's rules against a real kettle of HerbalBrews: the station lays things into the kettle's own slots and the
@@ -320,6 +329,67 @@ public final class KettleTests {
             helper.assertTrue(setup.station.effects.contains(KettleStation.EFFECT_DRAWN), "everybody saw it poured");
             player.inventoryMenu.setCarried(ItemStack.EMPTY);
             setup.container().clearContent();
+            helper.succeed();
+        });
+    }
+
+    /** A drink of beetroot, brewed into a bowl, as another mod or a pack would make one. */
+    private static final String DRINK_IN_A_BOWL = """
+                {"type": "herbalbrews:kettle_brewing", "experience": 0.1, "fluid_amount": 10, "heat_amount": 10, "crafting_duration": 20,
+                "ingredients": [{"item": "minecraft:beetroot"}, {"item": "minecraft:bowl"}], "result": {"id": "minecraft:cookie"},
+                "effect": "minecraft:speed", "effect_duration": 20}""";
+
+    /**
+     * A drink whose recipe asks for a container of its own, one that HerbalBrews' containers were given besides the glass bottle:
+     * it brews in a kettle with nothing in its bottle place, a glass bottle at the spout is not filled with it and its container is.
+     * The recipe and the container are the test's own while it runs, in a batch of its own.
+     */
+    public static void aDrinkIsPouredIntoTheContainerItsRecipeAsksFor(GameTestHelper helper) {
+        if (withoutHerbalBrews(helper)) {
+            return;
+        }
+        RecipeManager manager = helper.getLevel().getRecipeManager();
+        List<RecipeHolder<?>> known = List.copyOf(manager.getRecipes());
+        List<RecipeHolder<?>> recipes = new ArrayList<>(known);
+        recipes.add(new RecipeHolder<>(HandsOnLetsDo.id("test_drink"), Recipe.CODEC.parse(
+                helper.getLevel().registryAccess().createSerializationContext(JsonOps.INSTANCE), JsonParser.parseString(DRINK_IN_A_BOWL)).getOrThrow()));
+        Map<TagKey<Item>, List<Holder<Item>>> tags = new HashMap<>();
+        BuiltInRegistries.ITEM.getTags().forEach(tag -> tags.put(tag.getFirst(), tag.getSecond().stream().toList()));
+        Map<TagKey<Item>, List<Holder<Item>>> withBowl = new HashMap<>(tags);
+        List<Holder<Item>> containers = new ArrayList<>(tags.get(HerbalTeas.BOTTLES));
+        containers.add(BuiltInRegistries.ITEM.wrapAsHolder(Items.BOWL));
+        withBowl.put(HerbalTeas.BOTTLES, containers);
+        BuiltInRegistries.ITEM.bindTags(withBowl);
+        manager.replaceRecipes(recipes);
+
+        Setup setup = kettle(helper, AT, true);
+        Player player = helper.makeMockPlayer(GameType.CREATIVE);
+        attend(helper, setup, player);
+        Tea tea = teaOf(helper, Items.COOKIE);
+        helper.assertTrue(tea.ingredients().size() == 1 && tea.bottles().size() == 1, "the bowl is the drink's bottle, not its ingredient");
+        setup.kettle.setWater(HerbalTeas.LARGE_AMOUNT);
+        setup.kettle.setHeat(Kettle.FULL);
+        put(setup, SlotRef.of(KettleStation.INGREDIENTS, 0), new ItemStack(Items.BEETROOT));
+        helper.runAfterDelay(6, () -> {
+            helper.assertTrue(setup.kettle.time() > 0, "it brews with no bowl in it");
+            setup.kettle.setTime(setup.kettle.needed() - 2);
+        });
+        helper.runAfterDelay(12, () -> {
+            helper.assertTrue(setup.kettle.waiting().is(Items.COOKIE) && setup.kettle.waiting().getCount() == 1
+                    && setup.container().getItem(Kettle.BOTTLE_SLOT).isEmpty(), "the drink waits in it, got " + setup.kettle.waiting());
+            player.inventoryMenu.setCarried(new ItemStack(Items.GLASS_BOTTLE));
+            setup.logic.onCustomAction(setup.station, player, KettleStation.ACTION_DRAW, new CompoundTag());
+            helper.assertTrue(player.inventoryMenu.getCarried().is(Items.GLASS_BOTTLE) && !setup.kettle.waiting().isEmpty(),
+                    "a glass bottle is not filled with it");
+            player.inventoryMenu.setCarried(new ItemStack(Items.BOWL, 2));
+            setup.logic.onCustomAction(setup.station, player, KettleStation.ACTION_DRAW, new CompoundTag());
+            ItemStack carried = player.inventoryMenu.getCarried();
+            helper.assertTrue(carried.is(Items.BOWL) && carried.getCount() == 1 && setup.kettle.waiting().isEmpty()
+                    && player.getInventory().countItem(Items.COOKIE) == 1, "a bowl is, left " + carried);
+            player.inventoryMenu.setCarried(ItemStack.EMPTY);
+            setup.container().clearContent();
+            manager.replaceRecipes(known);
+            BuiltInRegistries.ITEM.bindTags(tags);
             helper.succeed();
         });
     }

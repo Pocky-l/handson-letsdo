@@ -34,6 +34,7 @@ import com.pockyl.handson_letsdo.station.Cauldron;
 import com.pockyl.handson_letsdo.station.CauldronBrews;
 import com.pockyl.handson_letsdo.station.CauldronStation;
 import com.pockyl.handson_letsdo.station.CauldronTold;
+import com.pockyl.handson_letsdo.station.HerbalTeas;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -191,7 +192,7 @@ final class CauldronBehavior implements StationBehavior {
     @Override
     public void onOpen(StationView view) {
         usable.clear();
-        view.setInventoryFilter(stack -> usable.test(stack, it -> Cauldron.isPotion(it) || Cauldron.isCatalyst(it) || it.is(Items.GLASS_BOTTLE)));
+        view.setInventoryFilter(stack -> usable.test(stack, it -> Cauldron.isPotion(it) || Cauldron.isCatalyst(it) || HerbalTeas.isContainer(it)));
         book.opened(view);
         refresh(view);
         // A potion the cook came with is poured in; anything else stays in its slot.
@@ -313,7 +314,7 @@ final class CauldronBehavior implements StationBehavior {
             if (pourable(stack)) {
                 view.sendAction(CauldronStation.ACTION_POUR, new CompoundTag());
             }
-        } else if (stack.is(Items.GLASS_BOTTLE)) {
+        } else if (HerbalTeas.isContainer(stack)) {
             if (count > 0 && flask.isEmpty()) {
                 view.sendAction(CauldronStation.ACTION_DRAW, new CompoundTag());
             }
@@ -357,7 +358,9 @@ final class CauldronBehavior implements StationBehavior {
         } else if (CauldronStation.EFFECT_DRAWN.equals(effect)) {
             int color = 0xFF000000 | data.getInt(CauldronStation.COLOR);
             heldPotions++;
-            dipAt(view, new ItemStack(Items.GLASS_BOTTLE), 0xFFFFFFFF, Items.GLASS_BOTTLE, color, () -> {
+            Item container = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(data.getString(CauldronStation.CONTAINER)));
+            Item bottle = container == Items.AIR ? Items.GLASS_BOTTLE : container;
+            dipAt(view, new ItemStack(bottle), 0xFFFFFFFF, bottle, color, () -> {
                 heldPotions = Math.max(0, heldPotions - 1);
                 dipTint(view, color);
                 view.playSound(SoundEvents.BOTTLE_FILL, "brew", 0.5F, 1.0F);
