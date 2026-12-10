@@ -30,6 +30,17 @@
     "slot_color": "#8C1E140C",
     "carry_size": 3.4
   },
+  "player": {
+    "$comment": "The whisk is held by the top of its handle, wherever its loops goes round the bowl; the head tilts to watch while it is stirred. What is poured, cracked or shaken out over the bowl by itself is in the hand, by its lower half, for as long as that lasts.",
+    "grips": {
+      "whisk": [0, 11.2, 0],
+      "hand_0": {"at": [0, -2, 0], "when": "shown"},
+      "hand_1": {"at": [0, -2, 0], "when": "shown"},
+      "hand_2": {"at": [0, -2, 0], "when": "shown"},
+      "hand_3": {"at": [0, -2, 0], "when": "shown"}
+    },
+    "on": {"stroke@whisk": "stir"}
+  },
   "nodes": [
     {
       "$comment": "The bowl, turned by the code to the world's sides; the whisk is its child, so that it rests as the block has it.",

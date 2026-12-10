@@ -66,6 +66,8 @@ public final class BarrelBehavior implements StationBehavior {
      * on its edge, set down. Seconds each way; the way it goes, pixels from where it sits; how far it leans, degrees.
      */
     private static final float LID_MOVE = 0.42F;
+    /** Seconds the cook's model keeps its hand on the hatch after it has come to rest: a hand is slower than it. */
+    private static final float LID_IN_HAND = 0.35F;
     private static final float LID_TURN = 68.0F;
     private static final Vector3f LID_LIFT = new Vector3f(0.0F, 3.0F, 0.0F);
     private static final Vector3f LID_SWING = new Vector3f(-8.5F, 3.5F, 0.0F);
@@ -135,6 +137,8 @@ public final class BarrelBehavior implements StationBehavior {
     /** The hatch as the cook last clicked it, shown at once while the barrel answers; null once the barrel agrees. */
     private Boolean lidAsked;
     private float lidAskedAt;
+    /** The hatch in the hand of the cook's model while the station moves it. */
+    private final ModelHand hand = new ModelHand();
     private float level;
     private float bubbles;
     /** The wine the barrel makes of what is in it, or the one that waits before it. */
@@ -311,6 +315,7 @@ public final class BarrelBehavior implements StationBehavior {
         CompoundTag data = new CompoundTag();
         data.putBoolean(BarrelStation.OPEN, open);
         view.sendAction(BarrelStation.ACTION_LID, data);
+        hand.take(view, "lid", LID_MOVE + LID_IN_HAND);
     }
 
     /** The colour of a wine as it runs from the bung: its juice's, deeper; the juice in the barrel's for one no recipe names. */
@@ -561,6 +566,7 @@ public final class BarrelBehavior implements StationBehavior {
     @Override
     public void frame(StationView view, float dt) {
         time += dt;
+        hand.frame(view, dt);
         boolean inUse = view.isInUse();
         float progress = progress(view);
         // With the hatch off the wine waits: its juice lies still until the hatch is back.

@@ -1538,12 +1538,13 @@ final class BowlMix {
             // An empty slot has nothing for an empty hand to take: its node must not catch a click meant for what lies under it (the
             // finished bowlful). While something is carried it stays: a click takes on the press and decides on the release, which
             // must land on the slot it took from, or what was taken is thrown straight back in.
-            boolean usable = carrying || !shown[slot].isEmpty();
+            // A poured liquid is taken back only by its empty container, never by an empty hand.
+            boolean usable = carrying || !shown[slot].isEmpty() && !KitchenLooks.isPoured(shown[slot]);
             view.node(slotNodes[slot]).ifPresent(node -> node.setEnabled(usable));
         }
         boolean[] pointed = new boolean[shown.length];
         for (Body body : bodies) {
-            if (free && body.rests() && view.node(body.node).map(NodeView::isHovered).orElse(false)) {
+            if (free && body.rests() && !drawnOnly(body) && view.node(body.node).map(NodeView::isHovered).orElse(false)) {
                 pointed[body.slot] = true;
             }
         }
@@ -1552,7 +1553,7 @@ final class BowlMix {
             view.node(body.node).ifPresent(node -> {
                 node.setOutlined(lit);
                 if (body.kind == Kind.HEAP) {
-                    boolean seen = lit || over && body.rests();
+                    boolean seen = lit || over && body.rests() && !drawnOnly(body);
                     body.seen = seen;
                     node.setTint(lit ? FOUND : seen ? SHOWN : UNSEEN);
                     // Seen over everything while the hand looks for it: a milky mixture or the whisk would hide it again.
@@ -1560,6 +1561,14 @@ final class BowlMix {
                 }
             });
         }
+    }
+
+    /**
+     * A poured liquid's stand-in: its full container never shows in the bowl, the liquid is drawn back by the empty container.
+     * Cracked eggs and shaken-out sacks keep their reveal, since no container takes them back.
+     */
+    private static boolean drawnOnly(Body body) {
+        return body.stands && KitchenLooks.isPoured(body.stack);
     }
 
     /** A liquid was drawn back: rings where the container dipped. */

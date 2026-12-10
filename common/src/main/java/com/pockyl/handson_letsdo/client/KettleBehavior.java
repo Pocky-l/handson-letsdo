@@ -68,6 +68,8 @@ public final class KettleBehavior implements StationBehavior {
      * (the scene's -x), clear of the heat at the front corner.
      */
     private static final float LID_MOVE = 0.55F;
+    /** Seconds the cook's model keeps its hand on the lid after it has come to rest: a hand is slower than it. */
+    private static final float LID_IN_HAND = 0.35F;
     private static final Vector3f LID_ON = new Vector3f(0.0F, 8.0F, 0.0F);
     private static final float LID_HALF = 3.0F;
     private static final float LID_FOOT = 7.0F;
@@ -198,6 +200,8 @@ public final class KettleBehavior implements StationBehavior {
     /** The lid as the cook last clicked it, shown at once while the kettle answers; null once the kettle agrees. */
     private Boolean lidAsked;
     private float lidAskedAt;
+    /** The lid, or the kettle itself, in the hand of the cook's model while the station moves it. */
+    private final ModelHand hand = new ModelHand();
     /** The drink that waits in the kettle, and how many bottles of it. */
     private ItemStack waiting = ItemStack.EMPTY;
     private int waitingColor = WATER_COLOR;
@@ -346,6 +350,7 @@ public final class KettleBehavior implements StationBehavior {
         CompoundTag data = new CompoundTag();
         data.putBoolean(KettleStation.OPEN, off);
         view.sendAction(KettleStation.ACTION_LID, data);
+        hand.take(view, "lid", LID_MOVE + LID_IN_HAND);
     }
 
     /**
@@ -604,6 +609,7 @@ public final class KettleBehavior implements StationBehavior {
     @Override
     public void frame(StationView view, float dt) {
         time += dt;
+        hand.frame(view, dt);
         boolean inUse = view.isInUse();
         CompoundTag data = view.state().data();
         float progress = progress(view);
@@ -658,6 +664,8 @@ public final class KettleBehavior implements StationBehavior {
             view.playSound(SoundEvents.LANTERN_PLACE, "spout", 0.35F, 1.3F);
         }
         lastHold = hold;
+        // The cook's model has the kettle by its handle from the moment it is picked up until it stands again, its eyes on the bottle.
+        hand.hold(view, "kettle", hold > 0.0F, "pour");
         Matrix4f held = held(hold, tip);
         cups.frame(view, dt, held(1.0F, 1.0F).transformPosition(new Vector3f(LIP)).add(HALF, 0.0F, HALF),
                 held.transformPosition(new Vector3f(LIP)).add(HALF, 0.0F, HALF), POUR_WAY, null);

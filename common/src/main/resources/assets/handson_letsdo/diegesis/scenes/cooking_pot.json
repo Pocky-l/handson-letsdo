@@ -29,6 +29,19 @@
     "background": "#00000000",
     "slot_color": "#8C1E140C"
   },
+  "player": {
+    "$comment": "The ladle is held by the top of its handle, wherever its bowl goes round the pot; the head tilts to watch while it is stirred. What is poured, cracked or shaken out over the pot by itself is in the hand, by its lower half, for as long as that lasts.",
+    "grips": {
+      "ladle": [3.5, 10.5, 0],
+      "hand_0": {"at": [0, -2, 0], "when": "shown"},
+      "hand_1": {"at": [0, -2, 0], "when": "shown"},
+      "hand_2": {"at": [0, -2, 0], "when": "shown"},
+      "hand_3": {"at": [0, -2, 0], "when": "shown"},
+      "hand_4": {"at": [0, -2, 0], "when": "shown"},
+      "hand_5": {"at": [0, -2, 0], "when": "shown"}
+    },
+    "on": {"stroke@ladle": "stir"}
+  },
   "nodes": [
     {
       "id": "pot",

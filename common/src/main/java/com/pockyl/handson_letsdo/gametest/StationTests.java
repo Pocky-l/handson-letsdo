@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import com.pockyl.diegesis.api.Diegesis;
 import com.pockyl.diegesis.api.scene.NodeDefinition;
 import com.pockyl.diegesis.api.scene.SceneDefinition;
+import com.pockyl.diegesis.impl.scene.NodeTemplates;
 import com.pockyl.diegesis.api.state.SlotRef;
 import com.pockyl.diegesis.api.state.StationSchema;
 import com.pockyl.handson_letsdo.HandsOnConfig;
@@ -583,6 +584,47 @@ public final class StationTests {
         sceneIsRead(helper, "fermentation_barrel", List.of("barrel", "lid", "juice", "mouth", "dip", "bung", "item_0", "item_1", "item_2", "offer",
                 "pour_hand", "draught", "badge", "dial_track", "dial", "preview", "book_open"), BarrelStation.SCHEMA, List.of(BarrelStation.INGREDIENTS));
         helper.succeed();
+    }
+
+    /** Every scene of the mod. */
+    private static final List<String> SCENES = List.of("apple_press", "bakery_small_cooking_pot", "brewing_cauldron", "candlelight_bamboo_stove",
+            "candlelight_basalt_stove", "candlelight_cobblestone_stove", "candlelight_cooking_pan", "candlelight_cooking_pot",
+            "candlelight_deepslate_stove", "candlelight_end_stove", "candlelight_granite_stove", "candlelight_mud_stove",
+            "candlelight_quartz_stove", "candlelight_red_nether_bricks_stove", "candlelight_sandstone_stove",
+            "candlelight_stone_bricks_stove", "cooking_pot", "crafting_bowl", "fermentation_barrel", "meadow_cooking_cauldron",
+            "meadow_cooking_cauldron_hanging", "mincer", "roaster", "stove", "tea_kettle");
+
+    /**
+     * The library reads every scene, with what it says of the cook's model (a grip names a node the scene has, a pose and a
+     * gesture are known ones): a scene it refuses opens no station, and only a client would say so. Read as the library reads
+     * it there: templates and repeats first, then its codec.
+     */
+    public static void everySceneIsRead(GameTestHelper helper) {
+        for (String name : SCENES) {
+            String path = "/assets/handson_letsdo/diegesis/scenes/" + name + ".json";
+            try (InputStream in = StationTests.class.getResourceAsStream(path)) {
+                helper.assertTrue(in != null, "scene " + path + " is there");
+                JsonElement root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+                DataResult<SceneDefinition> read = NodeTemplates.expand(root, StationTests::template)
+                        .flatMap(expanded -> SceneDefinition.CODEC.parse(JsonOps.INSTANCE, expanded));
+                // The error alone: a scene that is half read comes with all of itself after it.
+                String error = read.error().map(partial -> partial.message()).orElse("");
+                helper.assertTrue(read.error().isEmpty(), "the scene " + name + " is read: " + error.substring(0, Math.min(400, error.length())));
+            } catch (IOException exception) {
+                helper.fail("scene " + path + " could not be read: " + exception);
+            }
+        }
+        helper.succeed();
+    }
+
+    /** A node template of this mod or of the library, off the classpath; null for none. */
+    private static com.google.gson.JsonObject template(ResourceLocation id) {
+        String path = "/assets/" + id.getNamespace() + "/" + NodeTemplates.DIR + "/" + id.getPath() + ".json";
+        try (InputStream in = StationTests.class.getResourceAsStream(path)) {
+            return in == null ? null : JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (IOException exception) {
+            return null;
+        }
     }
 
     /**

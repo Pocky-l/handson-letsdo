@@ -29,6 +29,27 @@
     "background": "#00000000",
     "slot_color": "#8C1E140C"
   },
+  "player": {
+    "$comment": "The ladle is held by the top of its handle, wherever its foot goes round the cauldron; the head tilts to watch while it is stirred. A bucket or a bottle that pours itself out over the cauldron is in the hand, by its lower half, for as long as it pours.",
+    "grips": {
+      "ladle": [
+        0,
+        9.2,
+        0
+      ],
+      "pour_hand": {
+        "at": [
+          0,
+          -2,
+          0
+        ],
+        "when": "shown"
+      }
+    },
+    "on": {
+      "stroke@ladle": "stir"
+    }
+  },
   "nodes": [
     {
       "$comment": "The cauldron, turned by the code to the world's sides. Its children are in its own axes, pixels from the middle of its foot.",

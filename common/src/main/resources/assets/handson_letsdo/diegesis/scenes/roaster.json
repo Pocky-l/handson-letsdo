@@ -29,6 +29,18 @@
     "background": "#00000000",
     "slot_color": "#8C1E140C"
   },
+  "player": {
+    "$comment": "The pan is swirled by the handle taken, either of its two: the hand holds it there, the free hand on the hip, the eyes on the pan, as at Hands-On Delight's skillet. A pan is low: the cook's feet stay on the ground (no stool).",
+    "idle": "cook",
+    "reach": {"rise": 0},
+    "poses": {
+      "cook": {"body": [4, 0, 0], "head": [2, 0, 0], "left_arm": [-8, 22, 0]},
+      "toss": {"body": [-3, 0, 0], "head": [8, 0, 0], "left_arm": [-8, 22, 0]}
+    },
+    "gestures": {"toss": {"hold": true, "pose": "toss"}},
+    "on": {"stroke@ladle": "toss", "stroke@ladle_left": "toss"},
+    "grips": {"ladle": [-7, 4, 0], "ladle_left": [7, 4, 0]}
+  },
   "nodes": [
     {
       "$comment": "The frame the roaster is turned in to the way the block stands; nothing is drawn here.",
