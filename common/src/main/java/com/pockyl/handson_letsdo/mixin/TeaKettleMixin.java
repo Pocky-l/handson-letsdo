@@ -6,7 +6,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -25,6 +24,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.pockyl.handson_letsdo.station.HerbalTeas;
 import com.pockyl.handson_letsdo.station.Kettle;
 import com.pockyl.handson_letsdo.station.KettleDrinks;
 import com.pockyl.handson_letsdo.station.KettleStation;
@@ -33,7 +33,8 @@ import java.util.Optional;
 
 /**
  * HerbalBrews' kettle brews into itself while the station is on ({@link KettleDrinks}): with no bottle in its bottle slot, its
- * recipe is looked up as if one stood there (every drink is brewed into a bottle), the bottle is not taken, and the drink it makes
+ * recipe is looked up as if one stood there, any of those that slot takes (other mods and packs add cups to HerbalBrews' glass
+ * bottle, and drinks brewed into them), the bottle is not taken, and the drink it makes
  * goes from its drink slot into the kettle, where it waits to be poured. It brews no other drink while one waits, and no more
  * than {@link KettleDrinks#MOST}. With bottles in it, it fills them its own way. Its menu, hoppers, heat and water stay as they are.
  * And the kettle tells the clients near it what it keeps (HerbalBrews tells them nothing), whenever its water, heat, brewing or
@@ -66,6 +67,9 @@ public abstract class TeaKettleMixin implements KettleDrinks {
     /** This tick's recipe was found with no bottle in the kettle: what it brews stays in it. */
     @Unique
     private boolean handson$intoItself;
+    /** The bottle (or what else its bottle slot takes) that recipe was found with. */
+    @Unique
+    private ItemStack handson$bottle = ItemStack.EMPTY;
     /** How many drinks lay in its drink slot before it brewed. */
     @Unique
     private int handson$before;
@@ -82,23 +86,27 @@ public abstract class TeaKettleMixin implements KettleDrinks {
         if (!KettleStation.brewsIntoItself() || !inventory.get(Kettle.BOTTLE_SLOT).isEmpty()) {
             return manager.getRecipeFor(type, container, level);
         }
-        inventory.set(Kettle.BOTTLE_SLOT, new ItemStack(Items.GLASS_BOTTLE));
-        Optional found;
-        try {
-            found = manager.getRecipeFor(type, container, level);
-        } finally {
-            inventory.set(Kettle.BOTTLE_SLOT, ItemStack.EMPTY);
+        for (ItemStack bottle : HerbalTeas.containers()) {
+            Optional found;
+            inventory.set(Kettle.BOTTLE_SLOT, bottle);
+            try {
+                found = manager.getRecipeFor(type, container, level);
+            } finally {
+                inventory.set(Kettle.BOTTLE_SLOT, ItemStack.EMPTY);
+            }
+            if (found.isPresent() && handson$hasRoomFor(((Recipe<?>) found.get()).getResultItem(level.registryAccess()))) {
+                handson$bottle = bottle;
+                handson$intoItself = true;
+                return found;
+            }
         }
-        if (found.isEmpty()) {
-            return found;
-        }
-        ItemStack made = ((Recipe<?>) found.get()).getResultItem(level.registryAccess());
-        if (!handson$drink.isEmpty() && (!ItemStack.isSameItem(handson$drink, made) || handson$drink.getCount() >= MOST)) {
-            // Another drink waits in the kettle, or it is full: it brews again once they are poured.
-            return Optional.empty();
-        }
-        handson$intoItself = true;
-        return found;
+        return Optional.empty();
+    }
+
+    /** Whether it may brew {@code drink} now: with another one waiting in it, or full, it brews again once they are poured. */
+    @Unique
+    private boolean handson$hasRoomFor(ItemStack drink) {
+        return handson$drink.isEmpty() || ItemStack.isSameItem(handson$drink, drink) && handson$drink.getCount() < MOST;
     }
 
     /**
@@ -109,7 +117,7 @@ public abstract class TeaKettleMixin implements KettleDrinks {
     private void handson$beforeBrew(CallbackInfo ci) {
         handson$before = inventory.get(Kettle.DRINK_SLOT).getCount();
         if (handson$intoItself) {
-            inventory.set(Kettle.BOTTLE_SLOT, new ItemStack(Items.GLASS_BOTTLE));
+            inventory.set(Kettle.BOTTLE_SLOT, handson$bottle.copy());
         }
     }
 

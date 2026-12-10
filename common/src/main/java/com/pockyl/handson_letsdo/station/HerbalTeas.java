@@ -1,5 +1,6 @@
 package com.pockyl.handson_letsdo.station;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -7,6 +8,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -109,6 +111,47 @@ public final class HerbalTeas {
                     Math.max(0, brewing.getRequiredHeat()), Math.max(1, brewing.getRequiredDuration())));
         }
         return teas;
+    }
+
+    /** What the kettle's bottle place takes, one of each, the glass bottle first; the glass bottle alone where nothing is said. */
+    public static List<ItemStack> containers() {
+        List<ItemStack> containers = new ArrayList<>();
+        for (Holder<Item> item : BuiltInRegistries.ITEM.getTagOrEmpty(BOTTLES)) {
+            ItemStack stack = new ItemStack(item);
+            containers.add(stack.is(Items.GLASS_BOTTLE) ? 0 : containers.size(), stack);
+        }
+        if (containers.isEmpty()) {
+            containers.add(new ItemStack(Items.GLASS_BOTTLE));
+        }
+        return containers;
+    }
+
+    /** A glass bottle, or whatever else other mods and packs have HerbalBrews' drinks in. */
+    public static boolean isContainer(ItemStack stack) {
+        return stack.is(Items.GLASS_BOTTLE) || stack.is(BOTTLES);
+    }
+
+    /**
+     * Whether {@code drink}, waiting in a kettle, is poured into {@code stack}: the container its recipe asks for, or, where that
+     * asks for none, any ({@link #isContainer}).
+     */
+    public static boolean fills(List<Tea> teas, ItemStack drink, ItemStack stack) {
+        if (stack.isEmpty() || drink.isEmpty()) {
+            return false;
+        }
+        List<Ingredient> asked = asked(teas, drink);
+        return asked.isEmpty() ? isContainer(stack) : asked.stream().anyMatch(container -> container.test(stack));
+    }
+
+    /** What {@code drink} is poured into, to be shown: a glass bottle where that will do. */
+    public static ItemStack container(List<Tea> teas, ItemStack drink) {
+        ItemStack glass = new ItemStack(Items.GLASS_BOTTLE);
+        List<Ingredient> asked = asked(teas, drink);
+        return asked.isEmpty() || fills(teas, drink, glass) ? glass : asked.get(0).getItems()[0].copyWithCount(1);
+    }
+
+    private static List<Ingredient> asked(List<Tea> teas, ItemStack drink) {
+        return teas.stream().filter(tea -> ItemStack.isSameItem(tea.result(), drink)).flatMap(tea -> tea.bottles().stream()).toList();
     }
 
     /** An ingredient that only bottles of the kettle's bottle place are: it goes there, not into the water. */

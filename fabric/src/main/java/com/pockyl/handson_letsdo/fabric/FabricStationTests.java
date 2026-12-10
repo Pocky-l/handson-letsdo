@@ -563,6 +563,11 @@ public final class FabricStationTests implements FabricGameTest {
         KettleTests.aKettleBrewsIntoItselfAndIsPouredAtTheSpout(helper);
     }
 
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "kettle_container")
+    public void aDrinkIsPouredIntoTheContainerItsRecipeAsksFor(GameTestHelper helper) {
+        KettleTests.aDrinkIsPouredIntoTheContainerItsRecipeAsksFor(helper);
+    }
+
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 400)
     public void everyTeaIsLaidFromTheBookAndBrews(GameTestHelper helper) {
         KettleTests.everyTeaIsLaidFromTheBookAndBrews(helper);

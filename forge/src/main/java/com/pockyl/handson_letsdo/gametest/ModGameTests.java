@@ -559,6 +559,11 @@ public final class ModGameTests {
         KettleTests.aKettleBrewsIntoItselfAndIsPouredAtTheSpout(helper);
     }
 
+    @GameTest(template = "room", batch = "kettle_container")
+    public static void aDrinkIsPouredIntoTheContainerItsRecipeAsksFor(GameTestHelper helper) {
+        KettleTests.aDrinkIsPouredIntoTheContainerItsRecipeAsksFor(helper);
+    }
+
     @GameTest(template = "room", timeoutTicks = 400)
     public static void everyTeaIsLaidFromTheBookAndBrews(GameTestHelper helper) {
         KettleTests.everyTeaIsLaidFromTheBookAndBrews(helper);
