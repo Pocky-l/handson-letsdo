@@ -4,7 +4,7 @@ All notable changes to this mod are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.3.1+1.20.1] - Unreleased
+## [1.3.1+1.20.1] - 2026-12-10
 ### Changed
 - The players around see you cook at every station: spoons and whisks held by the handle, pans swirled, the mincer's crank turned and kettles lifted to pour.
 - Three different things on a stove's grate no longer poke one of them out through the shut door: the piles lie side by side in the grate's row, and a pie crust a little further in.
