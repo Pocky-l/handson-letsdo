@@ -614,6 +614,16 @@ public final class BoardBehavior implements StationBehavior {
             return;
         }
         Optional<ItemStack> tool = tool(view);
+        if (view.isFocused()) {
+            // The cook's model has the tool in its fist, the one offered from the inventory too, and its hand where the board
+            // draws the tool.
+            view.setHandItem(tool.orElse(ItemStack.EMPTY));
+            if (tool.isPresent()) {
+                view.holdNode(stroke == ToolStroke.CUT ? "knife" : "tool");
+            } else {
+                view.releaseNode();
+            }
+        }
         if (Float.isNaN(strokeAge)) {
             stroke = ToolStroke.of(view.level(), shownItem);
         }
@@ -733,6 +743,7 @@ public final class BoardBehavior implements StationBehavior {
         }
         strokeTool = tool.get().getItem();
         strokeAge = 0.0F;
+        view.playGesture("cut");
         strokeSent = false;
         strokeMark = overMark;
         strokeHeight = itemHeight() - 0.3F;
@@ -935,6 +946,8 @@ public final class BoardBehavior implements StationBehavior {
             return;
         }
         chopAge = 0.0F;
+        // For the players around: the knife comes down in the cook's fist.
+        view.playGesture("cut");
         if (overMark < 0) {
             view.playSound(SoundEvents.WOOD_HIT, "item", 0.25F, 1.6F);
             return;

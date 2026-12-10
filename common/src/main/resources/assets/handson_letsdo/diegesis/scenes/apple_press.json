@@ -30,6 +30,11 @@
     "slot_color": "#8C1E140C",
     "carry_size": 4.5
   },
+  "player": {
+    "$comment": "The screw is worked by its cap, high over the basket of a press two blocks tall: the model rises to it, its hand lies on the cap and goes down with it at each press.",
+    "grips": {"screw": [0, 10.5, 0]},
+    "on": {"stroke@screw": "none"}
+  },
   "nodes": [
     {
       "$comment": "The press's lower block as it has it, the basket hollow: its front is the two doors below.",

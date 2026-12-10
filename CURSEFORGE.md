@@ -42,4 +42,4 @@
 
 <p style="text-align:center"><span style="color:#9a9a9a;font-size:12px">Made by <strong>Pocky</strong>. Built on <a href="https://www.curseforge.com/minecraft/mc-mods/diegesis">Diegesis</a>; the models and sounds of the stations come from the installed Let's Do mods by <a href="https://www.curseforge.com/members/satisfy/projects">satisfy</a>. Source on <a href="https://github.com/Pocky-l/handson-letsdo">GitHub</a> (MIT).</span></p>
 
-<p style="text-align:center"><a href="https://ko-fi.com/pockyi"><img src="https://raw.githubusercontent.com/Pocky-l/handson-delight/main/docs/showcase/coffee.png" width="834" alt="Enjoying my mods? Buy me a coffee on Ko-fi"></a></p>
+<p style="text-align:center"><a href="https://donatello.to/pocky"><img src="https://media.forgecdn.net/attachments/description/1790227/description_71afecbf-62f0-4010-825a-0c05244877cd.png" width="834" alt="Enjoying my mods? Buy me a coffee. Any Visa or Mastercard, no sign-up needed"></a></p>

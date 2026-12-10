@@ -33,6 +33,23 @@
   "clear_view": {
     "blocks": false
   },
+  "player": {
+    "$comment": "The door swings out on its left hinge and the grate comes out 7 pixels: the cook stands at the stove's right front corner, clear of both, and works from there. The door is taken by its free edge as it swings (OvenBehavior puts it into the hand).",
+    "walk": {
+      "stand": [
+        -2,
+        0,
+        -5
+      ]
+    },
+    "grips": {
+      "door": [
+        -7,
+        1.5,
+        -0.3
+      ]
+    }
+  },
   "nodes": [
     {
       "id": "oven",

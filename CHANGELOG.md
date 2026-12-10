@@ -4,6 +4,17 @@ All notable changes to this mod are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.3+1.21.1] - Unreleased
+### Changed
+- The players around see you cook at every station: spoons and whisks held by the handle, pans swirled, the mincer's crank turned and kettles lifted to pour.
+- At Farm & Charm's cutting board the players around see the knife in your fist, brought down with every cut.
+- Three different things on a stove's grate no longer poke one of them out through the shut door: the piles lie side by side in the grate's row, and a pie crust a little further in.
+- Needs [Diegesis](https://www.curseforge.com/minecraft/mc-mods/diegesis) 1.0.0-beta.23.
+
+### Fixed
+- In VR ([Vivecraft](https://www.curseforge.com/minecraft/mc-mods/vivecraft)) a click into the recipe book's search brings up the headset's keyboard, so recipes can be searched without a real one.
+- A bucket of milk or water poured into Farm & Charm's crafting bowl no longer shows inside it as an ingredient.
+
 ## [1.3.2+1.21.1]
 ### Fixed
 - [Farm & Charm](https://www.curseforge.com/minecraft/mc-mods/lets-do-farm-charm)'s and [Candlelight](https://www.curseforge.com/minecraft/mc-mods/lets-do-candlelight)'s stoves: a flint and steel lights them and water or a shovel puts them out, instead of opening the station.

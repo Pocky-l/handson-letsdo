@@ -1080,6 +1080,14 @@ final class RecipeBook implements NodePainter {
         }
     }
 
+    /** Starts or ends the typing; in a headset its keyboard comes and goes with it. */
+    private void setTyping(boolean value) {
+        if (typing != value) {
+            typing = value;
+            DiegesisClient.textInput(value);
+        }
+    }
+
     /** Whether the book shows a search: being typed, or its text standing on the slip. */
     private boolean searching() {
         return typing || !query.isEmpty();
@@ -1087,7 +1095,7 @@ final class RecipeBook implements NodePainter {
 
     /** The search is over: its text goes, the tabs come back (the book was shut or the station left). */
     private void endSearch() {
-        typing = false;
+        setTyping(false);
         query = "";
     }
 
@@ -1109,13 +1117,13 @@ final class RecipeBook implements NodePainter {
      */
     boolean key(StationView view, int keyCode, int modifiers) {
         if (!wanted || open < 1.0F || !HandsOnConfig.recipeBook()) {
-            typing = false;
+            setTyping(false);
             return false;
         }
         boolean control = (modifiers & GLFW.GLFW_MOD_CONTROL) != 0;
         if (typing) {
             if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER || keyCode == GLFW.GLFW_KEY_ESCAPE) {
-                typing = false;
+                setTyping(false);
                 if (query.isBlank()) {
                     stopSearch(view);
                 }
@@ -1817,7 +1825,7 @@ final class RecipeBook implements NodePainter {
         int foot = footSide();
         if (typing && !overSlip && !overSearch) {
             // A click anywhere else ends the typing, and does what it does.
-            typing = false;
+            setTyping(false);
             if (query.isBlank()) {
                 stopSearch(view);
             }
@@ -1835,12 +1843,12 @@ final class RecipeBook implements NodePainter {
                 stopSearch(view);
             } else {
                 rememberPage();
-                typing = true;
+                setTyping(true);
                 typingFrom = time;
             }
             turnSound();
         } else if (overSlip && wanted) {
-            typing = true;
+            setTyping(true);
             typingFrom = time;
         } else if (onNothing()) {
             take(button);

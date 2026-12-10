@@ -79,6 +79,11 @@ public final class ModGameTests {
         StationTests.theBarrelsSceneIsRead(helper);
     }
 
+    @GameTest(template = "empty")
+    public static void everySceneIsRead(GameTestHelper helper) {
+        StationTests.everySceneIsRead(helper);
+    }
+
     @GameTest(template = "room")
     public static void thePotIsAStationOnlyWithFarmAndCharm(GameTestHelper helper) {
         PotTests.thePotIsAStationOnlyWithFarmAndCharm(helper);

@@ -21,6 +21,18 @@
     "background": "#00000000",
     "slot_color": "#8C1E140C"
   },
+  "player": {
+    "$comment": "The wok is tossed by the handle taken, either of its two: the hand holds it there, the free hand on the hip, the eyes on the wok, as at the roaster and Hands-On Delight's skillet. A wok over a campfire is low: the cook's feet stay on the ground (no stool).",
+    "idle": "cook",
+    "reach": {"rise": 0},
+    "poses": {
+      "cook": {"body": [4, 0, 0], "head": [2, 0, 0], "left_arm": [-8, 22, 0]},
+      "toss": {"body": [-3, 0, 0], "head": [8, 0, 0], "left_arm": [-8, 22, 0]}
+    },
+    "gestures": {"toss": {"hold": true, "pose": "toss"}},
+    "on": {"stroke@handle_right": "toss", "stroke@handle_left": "toss"},
+    "grips": {"handle_right": [7, 3, 0], "handle_left": [-7, 3, 0]}
+  },
   "nodes": [
     {
       "id": "wok",

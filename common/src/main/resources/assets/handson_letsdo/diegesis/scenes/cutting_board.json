@@ -21,6 +21,10 @@
     "background": "#00000000",
     "slot_color": "#8C1E140C"
   },
+  "player": {
+    "$comment": "As at Hands-On Delight's cutting board: the cook's model holds the knife (or the axe, the shears) in its fist, a little smaller than the game holds a tool (a kitchen knife, not a sword), and brings it down with each cut.",
+    "reach": {"tool": {"scale": 0.8}}
+  },
   "nodes": [
     {
       "id": "mouth",

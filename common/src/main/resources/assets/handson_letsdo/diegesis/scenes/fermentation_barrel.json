@@ -30,6 +30,11 @@
     "slot_color": "#8C1E140C",
     "carry_size": 4.2
   },
+  "player": {
+    "$comment": "The cook stands at the barrel's head on the right of the bung, clear of the bottle that fills there. The hatch is taken by its near edge as it goes off and on (BarrelBehavior puts it into the hand); a bottle or a bucket of juice that pours itself out over the opening is in the hand, by its lower half, for as long as it pours.",
+    "walk": {"stand": [-3, 0, -5]},
+    "grips": {"lid": [0, 0.4, -6], "pour_hand": {"at": [0, -2, 0], "when": "shown"}}
+  },
   "nodes": [
     {
       "id": "barrel",

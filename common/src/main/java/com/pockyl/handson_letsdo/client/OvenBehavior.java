@@ -59,17 +59,21 @@ public final class OvenBehavior implements StationBehavior {
     private static final ResourceLocation BADGE_TEXTURE = ResourceLocation.fromNamespaceAndPath("minecraft", "block/white_concrete");
     /** The tray starts out once the door is this far open. */
     private static final float TRAY_AFTER = 0.7F;
+    /** Seconds the cook's model keeps its hand on the door after it has come to rest: a hand is slower than it. */
+    private static final float DOOR_IN_HAND = 0.35F;
     /**
      * An oven that bakes sets: things of one kind lie piled on each other, each a little higher and turned a little further, the piles
-     * spread over the tray. A pie crust lies in the middle as big as a dish, and its filling is laid on it in layers. Pixels, degrees.
+     * side by side in the places' row, three on the places themselves. A pie crust lies in the middle as big as a dish, a little
+     * further in, and its filling is laid on it in layers. All of it stays behind the shut door, which stands on the tray's front
+     * edge (z -3 to -2 in the tray's frame): three piles in a triangle put the third 1.3 px out through the door (CurseForge,
+     * 2026-12-06). Pixels in the tray's frame, degrees.
      */
     private static final float PILE_STEP = 0.3F;
     private static final float PILE_TURN = 38.0F;
     private static final float[][][] PILES = {
-            {{0.0F, -1.0F}},
-            {{1.7F, -1.0F}, {-1.7F, -1.0F}},
-            {{2.2F, 0.4F}, {-2.2F, 0.4F}, {0.0F, -2.6F}},
-            {{1.9F, 0.6F}, {-1.9F, 0.6F}, {1.9F, -2.6F}, {-1.9F, -2.6F}}};
+            {{0.0F, 0.5F}},
+            {{1.7F, 0.5F}, {-1.7F, 0.5F}}};
+    private static final float CRUST_Z = 1.2F;
     private static final float CRUST_SIZE = 1.9F;
     private static final float FILLING_LIFT = 0.35F;
     private static final float FILLING_SIZE = 1.1F;
@@ -127,6 +131,8 @@ public final class OvenBehavior implements StationBehavior {
     /** The door as the cook last clicked it, shown at once while the oven answers; null once it agrees. */
     private Boolean doorAsked;
     private float doorAskedAt;
+    /** The door in the hand of the cook's model while the station moves it. */
+    private final ModelHand hand = new ModelHand();
     private float smoke;
     private float shimmer;
     /** What bakes or waits; how many are ready; how many still bake. */
@@ -425,6 +431,10 @@ public final class OvenBehavior implements StationBehavior {
         CompoundTag data = new CompoundTag();
         data.putBoolean(OvenStation.OPEN, open);
         view.sendAction(OvenStation.ACTION_DOOR, data);
+        if (look.door() != OvenLook.Door.LEAVES) {
+            // One door, taken by its free edge; two leaves would want two hands on two things.
+            hand.take(view, "door", look.doorTime() + DOOR_IN_HAND);
+        }
     }
 
     private void refresh(StationView view) {
@@ -499,10 +509,10 @@ public final class OvenBehavior implements StationBehavior {
             if (shown[i].isEmpty() || each) {
                 at.set(0.0F, 0.0F, 0.0F);
             } else if (crust >= 0 && i == crust) {
-                at.set(-home.x, 0.0F, -1.0F - home.z);
+                at.set(-home.x, 0.0F, CRUST_Z - home.z);
                 size = CRUST_SIZE;
             } else if (crust >= 0) {
-                at.set(-home.x, FILLING_LIFT + PILE_STEP * filling, -1.0F - home.z);
+                at.set(-home.x, FILLING_LIFT + PILE_STEP * filling, CRUST_Z - home.z);
                 size = FILLING_SIZE;
                 turn = 15.0F + PILE_TURN * filling++;
             } else {
@@ -689,6 +699,7 @@ public final class OvenBehavior implements StationBehavior {
     @Override
     public void frame(StationView view, float dt) {
         time += dt;
+        hand.frame(view, dt);
         boolean inUse = view.isInUse();
         boolean open = inUse && isDoorOpen(view);
         boolean hot = view.state().data().getBoolean(OvenStation.HOT);

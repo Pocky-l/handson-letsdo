@@ -30,6 +30,10 @@
     "slot_color": "#8C1E140C",
     "carry_size": 3.4
   },
+  "player": {
+    "$comment": "The kettle is picked up and tipped over the bottles by its handle: the hand is on it from the moment the kettle is lifted until it stands again, the eyes on the bottle (KettleBehavior puts it into the hand, with the pour gesture's pose). The lid is in the hand as it is set down and put back; a bottle or a bucket that pours itself out over the opening too, by its lower half.",
+    "grips": {"kettle": [7, 7.5, 0], "lid": [0, 1.7, 0], "pour_hand": {"at": [0, -2, 0], "when": "shown"}}
+  },
   "nodes": [
     {
       "$comment": "The kettle as its block has it: turned half round, its spout (on its model's west) on the cook's left, its handle on the cook's right. Nothing is drawn here; the children are in the kettle's own axes, pixels from the middle of its foot.",

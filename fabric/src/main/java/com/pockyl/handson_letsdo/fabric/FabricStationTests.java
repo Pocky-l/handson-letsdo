@@ -85,6 +85,11 @@ public final class FabricStationTests implements FabricGameTest {
     }
 
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void everySceneIsRead(GameTestHelper helper) {
+        StationTests.everySceneIsRead(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
     public void thePotIsAStationOnlyWithFarmAndCharm(GameTestHelper helper) {
         PotTests.thePotIsAStationOnlyWithFarmAndCharm(helper);
     }

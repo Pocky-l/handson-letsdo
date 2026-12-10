@@ -29,6 +29,14 @@
     "background": "#00000000",
     "slot_color": "#8C1E140C"
   },
+  "player": {
+    "$comment": "The stick is held by the top of its handle, wherever its foot goes round the cauldron; the head tilts to watch while it is stirred. What is poured, cracked or shaken out over the cauldron by itself is in the hand, by its lower half, for as long as that lasts.",
+    "grips": {
+      "stick": [0, 15.2, 0],
+      "pour_hand": {"at": [0, -2, 0], "when": "shown"}
+    },
+    "on": {"stroke@stick": "stir"}
+  },
   "nodes": [
     {
       "$comment": "The cauldron, turned by the code to the world's sides. Its children are in its own axes, pixels from the middle of its foot.",

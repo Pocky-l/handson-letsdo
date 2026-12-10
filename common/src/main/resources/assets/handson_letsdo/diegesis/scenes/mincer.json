@@ -43,6 +43,12 @@
     "background": "#00000000",
     "slot_color": "#8C1E140C"
   },
+  "player": {
+    "$comment": "The crank is turned by its grip: the hand is on it and goes round with it, wherever the mouse is, and the body bows after it at the bottom of each turn. The crank is on the left of the cook, who stands before the corner the camera looks from: the left hand turns it, the one whose arm reaches the grip all the way round (the right arm is a quarter short at the back of the turn).",
+    "reach": {"arm": "left"},
+    "grips": {"crank": [1.5, 0, 7]},
+    "on": {"stroke@crank": "none"}
+  },
   "nodes": [
     {
       "$comment": "Everything of the mincer but its crank.",
