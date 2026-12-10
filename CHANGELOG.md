@@ -4,7 +4,7 @@ All notable changes to this mod are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.3.3+1.21.1] - Unreleased
+## [1.3.3+1.21.1] - 2026-12-10
 ### Changed
 - The players around see you cook at every station: spoons and whisks held by the handle, pans swirled, the mincer's crank turned and kettles lifted to pour.
 - At Farm & Charm's cutting board the players around see the knife in your fist, brought down with every cut.
