@@ -50,9 +50,13 @@ public final class WokStation {
             .slots(HAND, 1, SlotRules.DEFAULT)
             .build();
 
-    /** Turned to the cook; the scene turns the wok back to its own facing. */
+    /**
+     * Turned to the cook; the scene turns the wok back to its own facing. With the bamboo steamer on, the wok is no station: it
+     * steams, and is drawn and used as Wok &amp; Bowl has it.
+     */
     public static final StationType TYPE = Diegesis.station(ID)
             .block(WOK)
+            .when(state -> !WokAndBowlWok.hasSteamer(state))
             .schema(SCHEMA)
             .logic(WokLogic::new)
             .orientation(StationType.Orientation.PLAYER)
@@ -69,9 +73,9 @@ public final class WokStation {
         }
     }
 
-    /** Sneaking, or with the bamboo steamer on, the wok is used as Wok &amp; Bowl has it. */
+    /** Sneaking, the wok is used as Wok &amp; Bowl has it. */
     public static boolean opens(Player player, BlockPos pos, BlockState state) {
-        return !player.isSecondaryUseActive() && !WokAndBowlWok.hasSteamer(state) && WokAndBowlWok.of(player.level().getBlockEntity(pos)) != null;
+        return !player.isSecondaryUseActive() && WokAndBowlWok.of(player.level().getBlockEntity(pos)) != null;
     }
 
     public static boolean isWok(BlockEntity entity) {

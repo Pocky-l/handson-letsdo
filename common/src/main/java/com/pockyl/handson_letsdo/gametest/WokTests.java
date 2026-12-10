@@ -103,8 +103,9 @@ public final class WokTests {
         Setup setup = wok(helper, true);
         helper.assertTrue(Diegesis.stationFor(helper.getLevel().getBlockState(setup.station.pos())).filter(type -> type == WokStation.TYPE).isPresent(),
                 "the wok opens its station");
-        helper.assertTrue(!WokStation.opens(setup.cook, setup.station.pos(), with(helper.getLevel().getBlockState(setup.station.pos()), "has_steamer", true)),
-                "with the steamer on, the wok keeps Wok & Bowl's own use");
+        // No station at all: its scene, which knows no steamer, would be drawn in place of the wok and hide the steamer.
+        helper.assertTrue(Diegesis.stationFor(with(helper.getLevel().getBlockState(setup.station.pos()), "has_steamer", true)).isEmpty(),
+                "with the steamer on, the wok keeps Wok & Bowl's own look and use");
         helper.succeed();
     }
 
