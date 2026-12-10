@@ -59,7 +59,7 @@ import java.util.Set;
 /**
  * A station's recipes in a book hanging in the air beside it: a green cookbook ({@link RecipeBookModel}), opened out, with the recipes on
  * its pages, so the player reads and works at once. The page on the left lists the dishes, what can be cooked now first; the page on the
- * right shows the dish under the cursor, the one pointed at last, or the one picked. Pages are measured in units of about a GUI pixel.
+ * right shows the dish under the cursor on the list, or the one picked by a click. Pages are measured in units of about a GUI pixel.
  * The pages turn by the wheel, the page keys and the list's foot (held, it leafs on); over the right page a switch shows only what
  * can be made now and a magnifier searches; a "made lately" tab keeps the dishes made from the book.
  */
@@ -304,8 +304,8 @@ final class RecipeBook implements NodePainter {
     private Object clicked;
     private Entry hovered;
     /**
-     * The last dish of the list under the cursor: the right page keeps it while the cursor goes over to read it, until the cursor
-     * leaves the book or the list changes.
+     * The last dish of the list under the cursor: the right page keeps it until the cursor leaves the list or the list changes. Off
+     * the list the dish picked is back: on the way to the right page the cursor crosses others.
      */
     private Entry previewed;
     /** What is drawn on the right page under the cursor, and the stack it showed when the cursor came: it stays shown. */
@@ -1579,7 +1579,7 @@ final class RecipeBook implements NodePainter {
         followCursor(view);
         if (hovered != null) {
             previewed = hovered;
-        } else if (cursorX < 0.0F) {
+        } else if (cursorX < 0.0F || cursorX >= UNITS_WIDE || cursorY < 0.0F) {
             previewed = null;
         }
         // The right page as drawn last: the dish at its head and what goes in, under the cursor.
@@ -1605,7 +1605,7 @@ final class RecipeBook implements NodePainter {
         }
     }
 
-    /** The dish the right page shows: the one under the cursor on the list, else the one last pointed at, else the one picked. */
+    /** The dish the right page shows: the one pointed at while the cursor is on the list, else the one picked. */
     private Entry rightShown() {
         return hovered != null ? hovered : previewed != null ? previewed : picked;
     }

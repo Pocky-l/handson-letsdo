@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Fixed
 - [HerbalBrews](https://www.curseforge.com/minecraft/mc-mods/lets-do-herbal-brews)' tea kettle takes cups and other containers that mods and packs brew its drinks into, not only glass bottles: it brews for them, and its drinks are poured into what their recipe asks for. The brewing cauldron takes them too.
+- In the recipe book, the dish you clicked stays on the right page: pointing at other dishes on the way over to it no longer swaps it. Pointing shows a dish only while you are on the list.
 
 ## [1.3.1+1.20.1] - 2026-12-10
 ### Changed
