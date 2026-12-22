@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - The mod's description in the in-game mod list (Mod Menu on Fabric) now thanks the supporters on Patreon.
 
+### Fixed
+- With [Jacaranda](https://modrinth.com/mod/jacaranda) a rare or enchanted item in the recipe book no longer covers the whole book in purple.
+
 ## [1.3.4+1.21.1] - 2026-12-12
 ### Fixed
 - The bamboo steamer on [Wok & Bowl](https://www.curseforge.com/minecraft/mc-mods/lets-do-wok-bowl)'s wok is seen again: it was there and worked, but was not drawn.

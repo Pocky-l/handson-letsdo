@@ -2459,7 +2459,7 @@ final class RecipeBook implements NodePainter {
             // The icon looks as in a GUI, but is drawn as no GUI item: mods that decorate every GUI item (Shadow Drop's shadows and
             // its shift) take its world pose for a screen's and move or cover the icon.
             BakedModel shown = HandsOnLetsDoClient.guiModel(model, poseStack);
-            MultiBufferSource lit = IconLight.of(buffers, facing, model.usesBlockLight());
+            MultiBufferSource lit = IconLight.of(PlainIcons.of(buffers), facing, model.usesBlockLight());
             renderer.render(stack, ItemDisplayContext.NONE, false, poseStack, faded ? DiegesisClient.tinted(lit, FADED) : lit, shade,
                     OverlayTexture.NO_OVERLAY, shown);
             poseStack.popPose();
