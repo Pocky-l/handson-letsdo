@@ -29,8 +29,9 @@
     "vinery": ">=${vinery_min_version}",
     "farm_and_charm": ">=${farm_and_charm_min_version}",
     "herbalbrews": ">=${herbalbrews_min_version}",
-    "candlelight": ">=${candlelight_min_version}",
-    "bakery": ">=${bakery_min_version}",
-    "meadow": ">=${meadow_min_version}"
+    "candlelight": ["<2.0.0-", ">=${candlelight_min_version}"],
+    "bakery": ["<2.0.0-", ">=${bakery_min_version}"],
+    "meadow": ">=${meadow_min_version}",
+    "beachparty": "*"
   }
 }

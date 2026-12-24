@@ -2,6 +2,15 @@
   "mc": "1.20.1",
   "allow": [
     {
+      "model": "handson_letsdo:diegesis/palm_bar/tumbler",
+      "element": "glass_*",
+      "face": "*",
+      "flags": [
+        "Z002"
+      ],
+      "reason": "An open glass: its walls are seen from outside and from inside"
+    },
+    {
       "model": "handson_letsdo:diegesis/stove/fire",
       "element": "*",
       "face": "*",

@@ -15,6 +15,7 @@
     "FermentationBarrelMixin",
     "MeadowCauldronMixin",
     "MincerMixin",
+    "PalmBarMixin",
     "StirredPotMixin",
     "TeaKettleMixin"
   ],

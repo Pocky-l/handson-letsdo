@@ -1,0 +1,210 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "handson_letsdo:block/tumbler",
+    "tumbler": "handson_letsdo:block/tumbler"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        1,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10,
+            6,
+            11
+          ],
+          "texture": "#tumbler"
+        },
+        "east": {
+          "uv": [
+            0,
+            10,
+            6,
+            11
+          ],
+          "texture": "#tumbler"
+        },
+        "south": {
+          "uv": [
+            0,
+            10,
+            6,
+            11
+          ],
+          "texture": "#tumbler"
+        },
+        "west": {
+          "uv": [
+            0,
+            10,
+            6,
+            11
+          ],
+          "texture": "#tumbler"
+        },
+        "up": {
+          "uv": [
+            7,
+            0,
+            13,
+            6
+          ],
+          "texture": "#tumbler"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            13,
+            13
+          ],
+          "texture": "#tumbler"
+        }
+      }
+    },
+    {
+      "name": "glass_north",
+      "from": [
+        5,
+        1,
+        5
+      ],
+      "to": [
+        11,
+        10,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6,
+            9
+          ],
+          "texture": "#tumbler"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            0,
+            9
+          ],
+          "texture": "#tumbler"
+        }
+      }
+    },
+    {
+      "name": "glass_south",
+      "from": [
+        5,
+        1,
+        11
+      ],
+      "to": [
+        11,
+        10,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            0,
+            9
+          ],
+          "texture": "#tumbler"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            6,
+            9
+          ],
+          "texture": "#tumbler"
+        }
+      }
+    },
+    {
+      "name": "glass_west",
+      "from": [
+        5,
+        1,
+        5
+      ],
+      "to": [
+        5,
+        10,
+        11
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            6,
+            0,
+            0,
+            9
+          ],
+          "texture": "#tumbler"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            9
+          ],
+          "texture": "#tumbler"
+        }
+      }
+    },
+    {
+      "name": "glass_east",
+      "from": [
+        11,
+        1,
+        5
+      ],
+      "to": [
+        11,
+        10,
+        11
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            6,
+            9
+          ],
+          "texture": "#tumbler"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            0,
+            9
+          ],
+          "texture": "#tumbler"
+        }
+      }
+    }
+  ]
+}

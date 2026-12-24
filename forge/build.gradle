@@ -65,13 +65,16 @@ dependencies {
     modCompileOnly "maven.modrinth:lets-do-candlelight-farmcharm-compat:${candlelight_version}"
     modCompileOnly "maven.modrinth:lets-do-bakery-farmcharm-compat:${bakery_version}"
     modCompileOnly "maven.modrinth:lets-do-meadow:${meadow_version}"
+    modCompileOnly "maven.modrinth:lets-do-beachparty:${beachparty_version}"
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
 // The Let's Do mods the game tests run with (Modrinth version ids in gradle.properties). -Pbare runs with none of them: the
 // mod must load and make no station. -Ponly=<mod id> runs with that one alone (and Architectury, which each of them needs).
+// -Pclassic runs with the old editions of Bakery, Candlelight and Beach Party beside Farm & Charm: the game must start with them.
 var bare = providers.gradleProperty('bare').isPresent()
 var only = providers.gradleProperty('only').getOrNull()
+var classic = providers.gradleProperty('classic').isPresent()
 if (!bare) {
     var letsDo = [
             vinery        : "lets-do-vinery:${vinery_version}",
@@ -83,7 +86,19 @@ if (!bare) {
             meadow        : "lets-do-meadow:${meadow_version}",
             nethervinery  : "lets-do-nethervinery:${nethervinery_version}",
             cornexpansion : "lets-do-addon-corn-expansion:${cornexpansion_version}",
+            beachparty    : "lets-do-beachparty:${beachparty_version}",
     ]
+    if (classic) {
+        letsDo = [
+                farm_and_charm: "lets-do-farm-charm:${farm_and_charm_version}",
+                doapi         : "do-api:${doapi_version}",
+                candlelight   : "lets-do-candlelight:${candlelight_classic_version}",
+                bakery        : "lets-do-bakery:${bakery_classic_version}",
+                beachparty    : "lets-do-beachparty:${beachparty_classic_version}",
+        ]
+    } else if (only == null || only == 'beachparty') {
+        dependencies { modRuntimeOnly "maven.modrinth:curios:${curios_version}" }
+    }
     dependencies {
         modRuntimeOnly "maven.modrinth:architectury-api:${architectury_version}"
         letsDo.findAll { only == null || it.key == only }.each { modRuntimeOnly "maven.modrinth:${it.value}" }

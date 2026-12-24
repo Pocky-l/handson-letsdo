@@ -47,6 +47,8 @@ public final class HandsOnConfig {
             "  way.",
             "crafting_bowl: Farm & Charm's crafting bowl as a station, when that mod is there. Off, it is stirred by right clicks,",
             "  Farm & Charm's way.",
+            "palm_bar: Beach Party's palm bar as a station, when that mod is there. Off, it keeps its own menu. At the station it",
+            "  waits for the cook's shaker; left alone it shakes by itself, in its own time.",
             "stirring_required: food a cook puts into the pot at the station waits for the spoon while the cook is at it. Off,",
             "  it also cooks unstirred, Farm & Charm's way; stirring still cooks the whole pot at once and earns stars.",
             "recipe_book: the recipe book beside the stations. Each player's own: read on their client.",
@@ -70,6 +72,7 @@ public final class HandsOnConfig {
     private static boolean applePress = true;
     private static boolean mincer = true;
     private static boolean craftingBowl = true;
+    private static boolean palmBar = true;
     private static boolean stirringRequired = true;
     private static boolean recipeBook = true;
     private static float cookingPotTime = 1.0F;
@@ -105,6 +108,7 @@ public final class HandsOnConfig {
         applePress = read(values, "apple_press", applePress);
         mincer = read(values, "mincer", mincer);
         craftingBowl = read(values, "crafting_bowl", craftingBowl);
+        palmBar = read(values, "palm_bar", palmBar);
         stirringRequired = read(values, "stirring_required", stirringRequired);
         recipeBook = read(values, "recipe_book", recipeBook);
         cookingPotTime = readTime(values, "cooking_pot_time", cookingPotTime);
@@ -203,6 +207,10 @@ public final class HandsOnConfig {
 
     public static boolean craftingBowl() {
         return craftingBowl;
+    }
+
+    public static boolean palmBar() {
+        return palmBar;
     }
 
     /** How many times as long as usual a roaster worked at the station takes. */

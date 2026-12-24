@@ -34,7 +34,8 @@ displayTest="IGNORE_ALL_VERSION"
     ordering="AFTER"
     side="BOTH"
 
-# Every Let's Do mod is optional: its stations come with it.
+# Every Let's Do mod is optional: its stations come with it. Candlelight and Bakery 1.x are the old editions, on pages of their own
+# with no newer version there: the game starts with them too, and they keep their menus. So does Beach Party 1.x.
 [[dependencies.${mod_id}]]
     modId="vinery"
     mandatory=false
@@ -59,14 +60,14 @@ displayTest="IGNORE_ALL_VERSION"
 [[dependencies.${mod_id}]]
     modId="candlelight"
     mandatory=false
-    versionRange="[${candlelight_min_version},)"
+    versionRange="(,2.0),[${candlelight_min_version},)"
     ordering="AFTER"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="bakery"
     mandatory=false
-    versionRange="[${bakery_min_version},)"
+    versionRange="(,2.0),[${bakery_min_version},)"
     ordering="AFTER"
     side="BOTH"
 
@@ -74,5 +75,12 @@ displayTest="IGNORE_ALL_VERSION"
     modId="meadow"
     mandatory=false
     versionRange="[${meadow_min_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="beachparty"
+    mandatory=false
+    versionRange="[0,)"
     ordering="AFTER"
     side="BOTH"

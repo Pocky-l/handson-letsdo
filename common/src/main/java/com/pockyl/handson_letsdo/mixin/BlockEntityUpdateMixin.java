@@ -17,7 +17,7 @@ import com.pockyl.handson_letsdo.station.StirredPot;
 /**
  * The block entities this mod makes tell their clients send what they save to the clients, on loading the chunk and on every
  * {@code sendBlockUpdated}: Vinery's press ({@link PressBasket}), Farm &amp; Charm's pot and roaster ({@link StirredPot}) and HerbalBrews'
- * and Meadow's cauldrons while their stations are on ({@link CauldronTold}), which declare neither method, so they are answered here for them. Every
+ * and Meadow's cauldrons and Beach Party's palm bar while their stations are on ({@link CauldronTold}), which declare neither method, so they are answered here for them. Every
  * other block entity is left as it is.
  */
 @Mixin(BlockEntity.class)

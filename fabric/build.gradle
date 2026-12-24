@@ -23,6 +23,7 @@ dependencies {
     modCompileOnly "maven.modrinth:lets-do-candlelight-farmcharm-compat:${candlelight_fabric_version}"
     modCompileOnly "maven.modrinth:lets-do-bakery-farmcharm-compat:${bakery_fabric_version}"
     modCompileOnly "maven.modrinth:lets-do-meadow:${meadow_fabric_version}"
+    modCompileOnly "maven.modrinth:lets-do-beachparty:${beachparty_fabric_version}"
 }
 
 loom {
@@ -46,7 +47,15 @@ configurations {
 }
 
 dependencies {
-    if (!providers.gradleProperty('bare').isPresent()) {
+    if (providers.gradleProperty('classic').isPresent()) {
+        // The old editions of Bakery, Candlelight and Beach Party beside Farm & Charm: the game must start with them.
+        gameTestMods "maven.modrinth:architectury-api:${architectury_fabric_version}"
+        gameTestMods "maven.modrinth:lets-do-farm-charm:${farm_and_charm_fabric_version}"
+        gameTestMods "maven.modrinth:do-api:${doapi_fabric_version}"
+        gameTestMods "maven.modrinth:lets-do-candlelight:${candlelight_classic_fabric_version}"
+        gameTestMods "maven.modrinth:lets-do-bakery:${bakery_classic_fabric_version}"
+        gameTestMods "maven.modrinth:lets-do-beachparty:${beachparty_classic_fabric_version}"
+    } else if (!providers.gradleProperty('bare').isPresent()) {
         gameTestMods "maven.modrinth:architectury-api:${architectury_fabric_version}"
         gameTestMods "maven.modrinth:lets-do-vinery:${vinery_fabric_version}"
         gameTestMods "maven.modrinth:lets-do-farm-charm:${farm_and_charm_fabric_version}"
@@ -57,6 +66,8 @@ dependencies {
         gameTestMods "maven.modrinth:lets-do-meadow:${meadow_fabric_version}"
         gameTestMods "maven.modrinth:lets-do-nethervinery:${nethervinery_fabric_version}"
         gameTestMods "maven.modrinth:lets-do-addon-corn-expansion:${cornexpansion_fabric_version}"
+        gameTestMods "maven.modrinth:lets-do-beachparty:${beachparty_fabric_version}"
+        gameTestMods "maven.modrinth:trinkets:${trinkets_version}"
     }
     gameTestMods "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
     // Not in the fabric-api jar: the module that runs the tests (the version fabric-api's POM names).

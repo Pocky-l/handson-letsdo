@@ -4,6 +4,13 @@ All notable changes to this mod are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-25
+### Added
+- [Beach Party](https://www.curseforge.com/minecraft/mc-mods/lets-do-beachparty)'s palm bar is a station: ingredients thrown into an open cocktail shaker, the shaker shaken by hand and the drink poured into the glass beside it.
+
+### Fixed
+- The game starts with the original [Bakery](https://modrinth.com/mod/lets-do-bakery) 1.x and [Candlelight](https://modrinth.com/mod/lets-do-candlelight) 1.x installed. Their stations keep their menus: the hands-on ones are for the Farm & Charm editions of both mods.
+
 ## [1.3.3] - 2026-12-22
 ### Fixed
 - With [Jacaranda](https://modrinth.com/mod/jacaranda) a rare or enchanted item in the recipe book no longer covers the whole book in purple.

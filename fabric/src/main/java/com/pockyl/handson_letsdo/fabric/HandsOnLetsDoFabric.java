@@ -15,6 +15,7 @@ public final class HandsOnLetsDoFabric implements ModInitializer {
             Integer ticks = FuelRegistry.INSTANCE.get(stack.getItem());
             return ticks == null ? 0 : ticks;
         });
-        HandsOnLetsDo.init(FabricLoader.getInstance()::isModLoaded, FabricLoader.getInstance().getConfigDir());
+        HandsOnLetsDo.init(id -> FabricLoader.getInstance().getModContainer(id)
+                .map(mod -> mod.getMetadata().getVersion().getFriendlyString()).orElse(null), FabricLoader.getInstance().getConfigDir());
     }
 }

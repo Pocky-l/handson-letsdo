@@ -20,6 +20,7 @@ import com.pockyl.handson_letsdo.station.KettleStation;
 import com.pockyl.handson_letsdo.station.MeadowCauldronStation;
 import com.pockyl.handson_letsdo.station.MincerStation;
 import com.pockyl.handson_letsdo.station.OvenStation;
+import com.pockyl.handson_letsdo.station.PalmBarStation;
 import com.pockyl.handson_letsdo.station.PressStation;
 
 import java.util.ArrayList;
@@ -164,6 +165,9 @@ public final class HandsOnLetsDoClient {
         }
         if (Diegesis.stationType(BowlStation.ID).isPresent()) {
             DiegesisClient.registerBehavior(BowlStation.ID, BowlBehavior::new);
+        }
+        if (Diegesis.stationType(PalmBarStation.ID).isPresent()) {
+            DiegesisClient.registerBehavior(PalmBarStation.ID, PalmBarBehavior::new);
         }
     }
 }

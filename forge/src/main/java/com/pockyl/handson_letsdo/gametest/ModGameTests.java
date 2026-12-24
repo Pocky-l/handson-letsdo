@@ -7,7 +7,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 import com.pockyl.handson_letsdo.HandsOnLetsDo;
 
-/** {@link StationTests}, {@link PotTests}, {@link StoveTests}, {@link RoasterTests}, {@link KettleTests}, {@link CauldronTests}, {@link MeadowCauldronTests}, {@link PressTests}, {@link MincerTests} and {@link BowlTests} on Forge. */
+/** {@link StationTests}, {@link PotTests}, {@link StoveTests}, {@link RoasterTests}, {@link KettleTests}, {@link CauldronTests}, {@link MeadowCauldronTests}, {@link PressTests}, {@link MincerTests}, {@link PalmBarTests} and {@link BowlTests} on Forge. */
 @GameTestHolder(HandsOnLetsDo.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class ModGameTests {
@@ -802,5 +802,45 @@ public final class ModGameTests {
     @GameTest(template = "empty")
     public static void meadowTheCauldronsScenesAreRead(GameTestHelper helper) {
         MeadowCauldronTests.theCauldronsScenesAreRead(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 200)
+    public static void thePalmBarIsAStationOnlyWithBeachParty(GameTestHelper helper) {
+        PalmBarTests.thePalmBarIsAStationOnlyWithBeachParty(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 200)
+    public static void anUnattendedBarShakesByItself(GameTestHelper helper) {
+        PalmBarTests.anUnattendedBarShakesByItself(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 200)
+    public static void theShakerMakesTheCocktail(GameTestHelper helper) {
+        PalmBarTests.theShakerMakesTheCocktail(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 200)
+    public static void theBarFinishesWhatTheCookLeaves(GameTestHelper helper) {
+        PalmBarTests.theBarFinishesWhatTheCookLeaves(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 200)
+    public static void theBarTakesWhatCocktailsUse(GameTestHelper helper) {
+        PalmBarTests.theBarTakesWhatCocktailsUse(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 200)
+    public static void thePalmBarsSceneIsRead(GameTestHelper helper) {
+        PalmBarTests.thePalmBarsSceneIsRead(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 200)
+    public static void swingsAreCountedByTheirTurns(GameTestHelper helper) {
+        PalmBarTests.swingsAreCountedByTheirTurns(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 400)
+    public static void everyBottleComesBack(GameTestHelper helper) {
+        PalmBarTests.everyBottleComesBack(helper);
     }
 }

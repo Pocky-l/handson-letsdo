@@ -16,7 +16,8 @@ import com.pockyl.handson_letsdo.station.FurnaceFuel;
 public final class HandsOnLetsDoForge {
     public HandsOnLetsDoForge() {
         FurnaceFuel.use(stack -> ForgeHooks.getBurnTime(stack, RecipeType.SMELTING));
-        HandsOnLetsDo.init(ModList.get()::isLoaded, FMLPaths.CONFIGDIR.get());
+        HandsOnLetsDo.init(id -> ModList.get().getModContainerById(id).map(mod -> mod.getModInfo().getVersion().toString()).orElse(null),
+                FMLPaths.CONFIGDIR.get());
         DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> ForgeClient::init);
     }
 }

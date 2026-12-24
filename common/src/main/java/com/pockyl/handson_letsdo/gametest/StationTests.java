@@ -35,6 +35,7 @@ import com.pockyl.handson_letsdo.HandsOnLetsDo;
 import com.pockyl.handson_letsdo.station.Barrel;
 import com.pockyl.handson_letsdo.station.BarrelLogic;
 import com.pockyl.handson_letsdo.station.BarrelStation;
+import com.pockyl.handson_letsdo.station.CookingPotStation;
 import com.pockyl.handson_letsdo.station.VineryWines;
 import com.pockyl.handson_letsdo.station.Wine;
 
@@ -54,8 +55,17 @@ public final class StationTests {
     private StationTests() {
     }
 
-    /** The mod starts with any set of the series' mods, also with none of them. */
+    /**
+     * The mod starts with any set of the series' mods, also with none of them, and with the first editions of Bakery, Candlelight and
+     * Beach Party, which keep their own menus.
+     */
     public static void modLoads(GameTestHelper helper) {
+        helper.assertTrue(HandsOnLetsDo.isFirstEdition("bakery", "1.1.15") && HandsOnLetsDo.isFirstEdition("candlelight", "1.2.13")
+                && HandsOnLetsDo.isFirstEdition("beachparty", "1.1.5"), "Bakery, Candlelight and Beach Party 1.x are the first editions");
+        helper.assertFalse(HandsOnLetsDo.isFirstEdition("bakery", "2.0.6") || HandsOnLetsDo.isFirstEdition("beachparty", "2.0.3") || HandsOnLetsDo.isFirstEdition("farm_and_charm", "1.0.14")
+                || HandsOnLetsDo.isFirstEdition("vinery", "1.4.41"), "the Farm & Charm editions and every other mod have the stations");
+        helper.assertTrue(Diegesis.stationType(CookingPotStation.BAKERY_ID).isPresent() == (HandsOnLetsDo.has("farm_and_charm")
+                && HandsOnLetsDo.has("bakery") && HandsOnConfig.bakerySmallCookingPot()), "a first edition's pot is no station");
         helper.succeed();
     }
 
