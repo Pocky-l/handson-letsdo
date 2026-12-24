@@ -55,6 +55,7 @@ dependencies {
     compileOnly "maven.modrinth:lets-do-herbalbrews:${herbalbrews_version}"
     compileOnly "maven.modrinth:lets-do-candlelight-farmcharm-compat:${candlelight_version}"
     compileOnly "maven.modrinth:lets-do-wok-bowl:${wok_and_bowl_version}"
+    compileOnly "maven.modrinth:lets-do-beachparty:${beachparty_version}"
     compileOnly "maven.modrinth:lets-do-foundation:${foundation_version}"
 }
 
@@ -72,6 +73,7 @@ if (!bare) {
             brewery       : "lets-do-brewery-farmcharm-compat:${brewery_version}",
             meadow        : "lets-do-meadow:${meadow_version}",
             wok_and_bowl  : "lets-do-wok-bowl:${wok_and_bowl_version}",
+            beachparty    : "lets-do-beachparty:${beachparty_version}",
             cornexpansion : "lets-do-addon-corn-expansion:${cornexpansion_version}",
     ]
     dependencies {

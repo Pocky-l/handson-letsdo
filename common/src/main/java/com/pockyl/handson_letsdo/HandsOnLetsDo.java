@@ -13,6 +13,7 @@ import com.pockyl.handson_letsdo.station.WokStation;
 import com.pockyl.handson_letsdo.station.KettleStation;
 import com.pockyl.handson_letsdo.station.MincerStation;
 import com.pockyl.handson_letsdo.station.OvenStation;
+import com.pockyl.handson_letsdo.station.PalmBarStation;
 import com.pockyl.handson_letsdo.station.PressStation;
 
 import java.nio.file.Path;
@@ -61,5 +62,6 @@ public final class HandsOnLetsDo {
         BowlStation.register();
         CuttingBoardStation.register();
         WokStation.register();
+        PalmBarStation.register();
     }
 }

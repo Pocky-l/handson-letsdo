@@ -11,6 +11,7 @@ import com.pockyl.handson_letsdo.gametest.CauldronTests;
 import com.pockyl.handson_letsdo.gametest.CornExpansionTests;
 import com.pockyl.handson_letsdo.gametest.KettleTests;
 import com.pockyl.handson_letsdo.gametest.MincerTests;
+import com.pockyl.handson_letsdo.gametest.PalmBarTests;
 import com.pockyl.handson_letsdo.gametest.PotTests;
 import com.pockyl.handson_letsdo.gametest.PressTests;
 import com.pockyl.handson_letsdo.gametest.RoasterTests;
@@ -772,5 +773,60 @@ public final class FabricStationTests implements FabricGameTest {
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
     public void theWoksSceneIsRead(GameTestHelper helper) {
         WokTests.theWoksSceneIsRead(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 300)
+    public void thePalmBarIsAStationOnlyWithBeachParty(GameTestHelper helper) {
+        PalmBarTests.thePalmBarIsAStationOnlyWithBeachParty(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 300)
+    public void theShakerMakesTheCocktail(GameTestHelper helper) {
+        PalmBarTests.theShakerMakesTheCocktail(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 400)
+    public void everyBottleComesBack(GameTestHelper helper) {
+        PalmBarTests.everyBottleComesBack(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 300)
+    public void noSwingCountsWhileItPours(GameTestHelper helper) {
+        PalmBarTests.noSwingCountsWhileItPours(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 300)
+    public void theBarsOwnUseGoesOnWithTheStacks(GameTestHelper helper) {
+        PalmBarTests.theBarsOwnUseGoesOnWithTheStacks(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 300)
+    public void aBrokenBarDropsWhatLiesOnIt(GameTestHelper helper) {
+        PalmBarTests.aBrokenBarDropsWhatLiesOnIt(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 300)
+    public void theBarTakesWhatCocktailsUse(GameTestHelper helper) {
+        PalmBarTests.theBarTakesWhatCocktailsUse(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 300)
+    public void swingsAreCountedByTheirTurns(GameTestHelper helper) {
+        PalmBarTests.swingsAreCountedByTheirTurns(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 300)
+    public void thePalmBarsSceneIsRead(GameTestHelper helper) {
+        PalmBarTests.thePalmBarsSceneIsRead(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 300)
+    public void slotsKeepTheirPlacesWithinAnAction(GameTestHelper helper) {
+        PalmBarTests.slotsKeepTheirPlacesWithinAnAction(helper);
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 300)
+    public void anIngredientIsNotLaidTwice(GameTestHelper helper) {
+        PalmBarTests.anIngredientIsNotLaidTwice(helper);
     }
 }

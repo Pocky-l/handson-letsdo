@@ -1,0 +1,610 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "Beach Party's palm bar. The block stays in the world as it is; the scene stands on its counter, y 16, wherever it is drawn, with somebody at it or not (the bar tells the clients what it holds). The stack on the cursor moves over the shaker's rim, not behind the shaker. The scene faces the cook; the code turns what stands on the counter to the way the block stands, so that it lies alike from every side.",
+  "work_plane": 25,
+  "idle_visible": true,
+  "camera": {
+    "position": [
+      8,
+      55.976,
+      -22.592
+    ],
+    "target": [
+      8,
+      22,
+      8
+    ],
+    "fov": 30
+  },
+  "interface": {
+    "hide_player": true,
+    "inventory_panel": false,
+    "outline_color": "#FFFFE8C0"
+  },
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true,
+    "background": "#00000000",
+    "slot_color": "#8C1E140C"
+  },
+  "player": {
+    "$comment": "The shaker is held round its middle wherever it is shaken.",
+    "gestures": {
+      "mix": {
+        "hold": true
+      }
+    },
+    "grips": {
+      "shaker": [
+        0,
+        4.5,
+        0
+      ]
+    },
+    "on": {
+      "stroke@shaker": "mix"
+    }
+  },
+  "nodes": [
+    {
+      "$comment": "The counter's top, turned by the code to the world's sides. Its children are in its own axes, pixels from its middle.",
+      "id": "bar",
+      "pos": [
+        8,
+        16,
+        8
+      ],
+      "pickable": false,
+      "children": [
+        {
+          "$comment": "The shaker, from the middle of its foot; open it is the cup everything goes into. A click takes it, a press drags it, and the hand shakes it: moved by the code. Its box ends below the rim, so that what is in the mouth is hit first.",
+          "id": "shaker",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "strokes": true,
+          "visual": {
+            "model": "handson_letsdo:diegesis/palm_bar/shaker"
+          },
+          "collider": {
+            "from": [
+              -3.5,
+              0,
+              -3.5
+            ],
+            "to": [
+              3.5,
+              7,
+              3.5
+            ]
+          },
+          "children": [
+            {
+              "$comment": "What was poured into it, a liquid the code fills; the station's tank only names the node's look.",
+              "id": "brew",
+              "pickable": false,
+              "tank": {
+                "tank": "drink",
+                "inner": {
+                  "from": [
+                    -2.4,
+                    5,
+                    -2.4
+                  ],
+                  "to": [
+                    2.4,
+                    8,
+                    2.4
+                  ]
+                },
+                "wall_gap": 0.1
+              }
+            },
+            {
+              "id": "item_0",
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "hidden": true,
+              "slot": {
+                "slot": "ingredients[0]",
+                "size": 3.0,
+                "highlight": false,
+                "counts": "hover"
+              },
+              "collider": {
+                "from": [
+                  -1.2,
+                  -0.4,
+                  -1.2
+                ],
+                "to": [
+                  1.2,
+                  1.6,
+                  1.2
+                ]
+              },
+              "$comment": "An ingredient lying in the shaker, laid by the code; a click takes it back. Its box stands out over the shaker's own."
+            },
+            {
+              "id": "item_1",
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "hidden": true,
+              "slot": {
+                "slot": "ingredients[1]",
+                "size": 3.0,
+                "highlight": false,
+                "counts": "hover"
+              },
+              "collider": {
+                "from": [
+                  -1.2,
+                  -0.4,
+                  -1.2
+                ],
+                "to": [
+                  1.2,
+                  1.6,
+                  1.2
+                ]
+              }
+            },
+            {
+              "id": "item_2",
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "hidden": true,
+              "slot": {
+                "slot": "ingredients[2]",
+                "size": 3.0,
+                "highlight": false,
+                "counts": "hover"
+              },
+              "collider": {
+                "from": [
+                  -1.2,
+                  -0.4,
+                  -1.2
+                ],
+                "to": [
+                  1.2,
+                  1.6,
+                  1.2
+                ]
+              }
+            },
+            {
+              "id": "item_3",
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "hidden": true,
+              "slot": {
+                "slot": "ingredients[3]",
+                "size": 3.0,
+                "highlight": false,
+                "counts": "hover"
+              },
+              "collider": {
+                "from": [
+                  -1.2,
+                  -0.4,
+                  -1.2
+                ],
+                "to": [
+                  1.2,
+                  1.6,
+                  1.2
+                ]
+              }
+            },
+            {
+              "id": "liquid_0",
+              "pos": [
+                0,
+                5,
+                0
+              ],
+              "hidden": true,
+              "slot": {
+                "slot": "ingredients[0]",
+                "size": 3.0,
+                "item_size": 0.5,
+                "highlight": false,
+                "counts": "hover"
+              },
+              "collider": {
+                "from": [
+                  -2.5,
+                  0,
+                  -2.5
+                ],
+                "to": [
+                  2.5,
+                  2.1,
+                  2.5
+                ]
+              },
+              "$comment": "An ingredient that was poured in: a click on the liquid takes it back in its container. The slot's own item is a speck under the liquid."
+            },
+            {
+              "id": "liquid_1",
+              "pos": [
+                0,
+                5,
+                0
+              ],
+              "hidden": true,
+              "slot": {
+                "slot": "ingredients[1]",
+                "size": 3.0,
+                "item_size": 0.5,
+                "highlight": false,
+                "counts": "hover"
+              },
+              "collider": {
+                "from": [
+                  -2.5,
+                  0,
+                  -2.5
+                ],
+                "to": [
+                  2.5,
+                  2.1,
+                  2.5
+                ]
+              }
+            },
+            {
+              "id": "liquid_2",
+              "pos": [
+                0,
+                5,
+                0
+              ],
+              "hidden": true,
+              "slot": {
+                "slot": "ingredients[2]",
+                "size": 3.0,
+                "item_size": 0.5,
+                "highlight": false,
+                "counts": "hover"
+              },
+              "collider": {
+                "from": [
+                  -2.5,
+                  0,
+                  -2.5
+                ],
+                "to": [
+                  2.5,
+                  2.1,
+                  2.5
+                ]
+              }
+            },
+            {
+              "id": "liquid_3",
+              "pos": [
+                0,
+                5,
+                0
+              ],
+              "hidden": true,
+              "slot": {
+                "slot": "ingredients[3]",
+                "size": 3.0,
+                "item_size": 0.5,
+                "highlight": false,
+                "counts": "hover"
+              },
+              "collider": {
+                "from": [
+                  -2.5,
+                  0,
+                  -2.5
+                ],
+                "to": [
+                  2.5,
+                  2.1,
+                  2.5
+                ]
+              }
+            },
+            {
+              "id": "more_0",
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "hidden": true,
+              "pickable": false,
+              "$comment": "One more of an ingredient that lies there already, falling onto it."
+            },
+            {
+              "id": "more_1",
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "hidden": true,
+              "pickable": false
+            },
+            {
+              "id": "more_2",
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "hidden": true,
+              "pickable": false
+            },
+            {
+              "id": "more_3",
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "hidden": true,
+              "pickable": false
+            }
+          ]
+        },
+        {
+          "$comment": "Its cap, beside it while it is open; put on by the code.",
+          "id": "cap",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "pickable": false,
+          "visual": {
+            "model": "handson_letsdo:diegesis/palm_bar/cap"
+          }
+        },
+        {
+          "$comment": "The glass, empty until the shaker is poured into it; then Beach Party's own glass of the cocktail, as it stands in the world. A click takes the cocktails that wait.",
+          "id": "glass",
+          "pos": [
+            -5,
+            0,
+            -4.4
+          ],
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "scale": 0.6,
+          "visual": {
+            "model": "handson_letsdo:diegesis/palm_bar/tumbler"
+          },
+          "collider": {
+            "from": [
+              -3.4,
+              0,
+              -3.4
+            ],
+            "to": [
+              3.4,
+              13,
+              3.4
+            ]
+          },
+          "children": [
+            {
+              "$comment": "The cocktail rising in the empty glass as it is poured.",
+              "id": "fill",
+              "hidden": true,
+              "pickable": false,
+              "tank": {
+                "tank": "drink",
+                "inner": {
+                  "from": [
+                    -2.8,
+                    1,
+                    -2.8
+                  ],
+                  "to": [
+                    2.8,
+                    9,
+                    2.8
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "$comment": "What a stack on the cursor is brought to: the whole counter and the air over it.",
+      "id": "mouth",
+      "drop_zone": "ingredients",
+      "collider": {
+        "from": [
+          0,
+          16,
+          0
+        ],
+        "to": [
+          16,
+          26,
+          16
+        ]
+      }
+    },
+    {
+      "id": "hand_0",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "hidden": true,
+      "pickable": false,
+      "$comment": "A bucket or a bottle in the hand, tipped into the shaker by the code."
+    },
+    {
+      "id": "hand_1",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "hidden": true,
+      "pickable": false
+    },
+    {
+      "id": "hand_2",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "hidden": true,
+      "pickable": false
+    },
+    {
+      "id": "hand_3",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "hidden": true,
+      "pickable": false
+    },
+    {
+      "id": "badge",
+      "pos": [
+        -0.6,
+        29.923,
+        3.463
+      ],
+      "rotation": [
+        -50.991,
+        0,
+        0
+      ],
+      "pickable": false
+    },
+    {
+      "id": "dial_track",
+      "pos": [
+        -0.6,
+        29.942,
+        3.443
+      ],
+      "rotation": [
+        -50.991,
+        0,
+        0
+      ],
+      "pickable": false
+    },
+    {
+      "id": "dial",
+      "pos": [
+        -0.6,
+        29.961,
+        3.422
+      ],
+      "rotation": [
+        -50.991,
+        0,
+        0
+      ],
+      "pickable": false
+    },
+    {
+      "$comment": "The badge's pale count of what is still to come, and its time.",
+      "id": "dial_more",
+      "pos": [
+        -0.6,
+        29.971,
+        3.412
+      ],
+      "rotation": [
+        -50.991,
+        0,
+        0
+      ],
+      "pickable": false
+    },
+    {
+      "id": "preview",
+      "pos": [
+        -0.6,
+        30.001,
+        3.381
+      ],
+      "rotation": [
+        39.009,
+        0,
+        0
+      ],
+      "scale": 0.125,
+      "hidden": true,
+      "collider": {
+        "from": [
+          -12,
+          -12,
+          -12
+        ],
+        "to": [
+          12,
+          12,
+          12
+        ]
+      }
+    },
+    {
+      "id": "book_open",
+      "pos": [
+        16.33,
+        36.493,
+        -5.252
+      ],
+      "rotation": [
+        -50.991,
+        0,
+        0
+      ],
+      "scale": 0.69,
+      "hidden": true,
+      "collider": {
+        "from": [
+          -5.3,
+          -0.4,
+          -3.9
+        ],
+        "to": [
+          5.3,
+          1.4,
+          3.9
+        ]
+      }
+    }
+  ]
+}

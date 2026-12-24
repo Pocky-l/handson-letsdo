@@ -22,6 +22,7 @@ import java.util.Set;
 public final class OptionalMixins implements IMixinConfigPlugin {
     private static final Logger LOGGER = LoggerFactory.getLogger("handson_letsdo");
     private static final String STIRRED = "StirredPotMixin";
+    private static final String PALM_BAR = "PalmBarMixin";
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -41,6 +42,10 @@ public final class OptionalMixins implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(STIRRED) && !ticksItself(target)) {
             LOGGER.warn("{} does not tick the way this mod knows: it is not stirred at its station and cooks its own mod's way",
                     targetClassName);
+            return false;
+        }
+        if (mixinClassName.endsWith(PALM_BAR) && target.methods.stream().noneMatch(method -> method.name.equals("shake"))) {
+            LOGGER.warn("{} is not shaken by hand: it is no station and keeps its own mod's way", targetClassName);
             return false;
         }
         return true;

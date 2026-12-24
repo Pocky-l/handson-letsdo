@@ -591,8 +591,8 @@ public final class StationTests {
             "candlelight_basalt_stove", "candlelight_cobblestone_stove", "candlelight_cooking_pan", "candlelight_cooking_pot",
             "candlelight_deepslate_stove", "candlelight_end_stove", "candlelight_granite_stove", "candlelight_mud_stove",
             "candlelight_quartz_stove", "candlelight_red_nether_bricks_stove", "candlelight_sandstone_stove",
-            "candlelight_stone_bricks_stove", "cooking_pot", "crafting_bowl", "cutting_board", "fermentation_barrel", "mincer", "roaster",
-            "stove", "tea_kettle", "wok");
+            "candlelight_stone_bricks_stove", "cooking_pot", "crafting_bowl", "cutting_board", "fermentation_barrel", "mincer", "palm_bar",
+            "roaster", "stove", "tea_kettle", "wok");
 
     /**
      * The library reads every scene, with what it says of the cook's model (a grip names a node the scene has, a pose and a

@@ -44,6 +44,9 @@ public final class WokStation {
     public static final ResourceLocation EFFECT_REFUSED = HandsOnLetsDo.id("wok_refused");
     public static final String STACK = "stack";
 
+    /** Wok &amp; Bowl's bamboo steamer, an item that is put onto the wok by its own use. */
+    public static final ResourceLocation STEAMER = ResourceLocation.fromNamespaceAndPath(WokAndBowlWok.MOD_ID, "bamboo_steamer");
+
     public static final Supplier<Block> WOK = () -> BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(WokAndBowlWok.MOD_ID, "wok"));
 
     public static final StationSchema SCHEMA = StationSchema.builder()
@@ -73,9 +76,10 @@ public final class WokStation {
         }
     }
 
-    /** Sneaking, the wok is used as Wok &amp; Bowl has it. */
+    /** Sneaking, the wok is used as Wok &amp; Bowl has it; so it is with its bamboo steamer in hand, which is put onto the wok. */
     public static boolean opens(Player player, BlockPos pos, BlockState state) {
-        return !player.isSecondaryUseActive() && WokAndBowlWok.of(player.level().getBlockEntity(pos)) != null;
+        return !player.isSecondaryUseActive() && !BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem()).equals(STEAMER)
+                && WokAndBowlWok.of(player.level().getBlockEntity(pos)) != null;
     }
 
     public static boolean isWok(BlockEntity entity) {

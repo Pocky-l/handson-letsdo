@@ -4,6 +4,13 @@ All notable changes to this mod are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0+1.21.1] - 2026-12-25
+### Added
+- [Beach Party](https://www.curseforge.com/minecraft/mc-mods/lets-do-beachparty)'s palm bar is a station: ingredients thrown into an open cocktail shaker, the shaker shaken by hand and the drink poured into the glass beside it.
+
+### Fixed
+- [Wok & Bowl](https://www.curseforge.com/minecraft/mc-mods/lets-do-wok-bowl)'s bamboo steamer goes onto the wok with a plain right click again.
+
 ## [1.3.5+1.21.1] - 2026-12-18
 ### Changed
 - The mod's description in the in-game mod list (Mod Menu on Fabric) now thanks the supporters on Patreon.

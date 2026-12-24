@@ -16,6 +16,7 @@ import com.pockyl.handson_letsdo.station.CuttingBoardStation;
 import com.pockyl.handson_letsdo.station.WokStation;
 import com.pockyl.handson_letsdo.station.FarmCharmStove;
 import com.pockyl.handson_letsdo.station.MincerStation;
+import com.pockyl.handson_letsdo.station.PalmBarStation;
 
 /**
  * Where a scene stands in for a block whose own renderer draws what lies in it, the scene draws that itself, so that it can
@@ -37,6 +38,11 @@ abstract class StationRenderersMixin {
         }
         // The board keeps its block; what lies on it and the tool stuck in are the scene's wherever it is drawn.
         if ((CuttingBoardStation.isBoard(blockEntity) || WokStation.isWok(blockEntity)) && DiegesisClient.isSceneDrawn(blockEntity.getBlockPos())) {
+            callback.cancel();
+        }
+        // Beach Party draws the glass being filled over its bar; on the counter of the scene the ingredients lie and the glass stands.
+        if (PalmBarStation.isBar(blockEntity) && DiegesisClient.isSceneDrawn(blockEntity.getBlockPos()) && blockEntity.getLevel() != null
+                && PalmBarStation.isCounterFree(blockEntity.getLevel(), blockEntity.getBlockPos())) {
             callback.cancel();
         }
     }

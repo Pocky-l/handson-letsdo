@@ -768,4 +768,59 @@ public final class ModGameTests {
     public static void theWoksSceneIsRead(GameTestHelper helper) {
         WokTests.theWoksSceneIsRead(helper);
     }
+
+    @GameTest(template = "room", timeoutTicks = 300)
+    public static void thePalmBarIsAStationOnlyWithBeachParty(GameTestHelper helper) {
+        PalmBarTests.thePalmBarIsAStationOnlyWithBeachParty(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 300)
+    public static void theShakerMakesTheCocktail(GameTestHelper helper) {
+        PalmBarTests.theShakerMakesTheCocktail(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 400)
+    public static void everyBottleComesBack(GameTestHelper helper) {
+        PalmBarTests.everyBottleComesBack(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 300)
+    public static void noSwingCountsWhileItPours(GameTestHelper helper) {
+        PalmBarTests.noSwingCountsWhileItPours(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 300)
+    public static void theBarsOwnUseGoesOnWithTheStacks(GameTestHelper helper) {
+        PalmBarTests.theBarsOwnUseGoesOnWithTheStacks(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 300)
+    public static void aBrokenBarDropsWhatLiesOnIt(GameTestHelper helper) {
+        PalmBarTests.aBrokenBarDropsWhatLiesOnIt(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 300)
+    public static void theBarTakesWhatCocktailsUse(GameTestHelper helper) {
+        PalmBarTests.theBarTakesWhatCocktailsUse(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 300)
+    public static void swingsAreCountedByTheirTurns(GameTestHelper helper) {
+        PalmBarTests.swingsAreCountedByTheirTurns(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 300)
+    public static void thePalmBarsSceneIsRead(GameTestHelper helper) {
+        PalmBarTests.thePalmBarsSceneIsRead(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 300)
+    public static void slotsKeepTheirPlacesWithinAnAction(GameTestHelper helper) {
+        PalmBarTests.slotsKeepTheirPlacesWithinAnAction(helper);
+    }
+
+    @GameTest(template = "room", timeoutTicks = 300)
+    public static void anIngredientIsNotLaidTwice(GameTestHelper helper) {
+        PalmBarTests.anIngredientIsNotLaidTwice(helper);
+    }
 }

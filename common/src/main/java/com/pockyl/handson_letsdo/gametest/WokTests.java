@@ -5,6 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -106,6 +107,12 @@ public final class WokTests {
         // No station at all: its scene, which knows no steamer, would be drawn in place of the wok and hide the steamer.
         helper.assertTrue(Diegesis.stationFor(with(helper.getLevel().getBlockState(setup.station.pos()), "has_steamer", true)).isEmpty(),
                 "with the steamer on, the wok keeps Wok & Bowl's own look and use");
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        BlockPos pos = setup.station.pos();
+        helper.assertTrue(WokStation.opens(player, pos, helper.getLevel().getBlockState(pos)), "an empty hand opens the wok");
+        helper.assertTrue(BuiltInRegistries.ITEM.containsKey(WokStation.STEAMER), "Wok & Bowl has the bamboo steamer");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BuiltInRegistries.ITEM.get(WokStation.STEAMER)));
+        helper.assertFalse(WokStation.opens(player, pos, helper.getLevel().getBlockState(pos)), "the steamer goes onto the wok instead");
         helper.succeed();
     }
 
