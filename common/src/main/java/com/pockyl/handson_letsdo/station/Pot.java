@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 
@@ -45,6 +47,9 @@ public final class Pot {
     public static final int TIME = 0;
     public static final int HEATED = 1;
     public static final int NUMBERS = 2;
+    /** Farm &amp; Charm 1.1.32 and newer: ticks the recipe in the pot takes, a third number after the other two. */
+    public static final int TOTAL = 2;
+    public static final int NUMBERS_WITH_TOTAL = 3;
 
     /** Candlelight's mod id: its cooking pot and its cooking pan are of these pots. */
     public static final String CANDLELIGHT = "candlelight";
@@ -136,7 +141,8 @@ public final class Pot {
             return null;
         }
         ContainerData numbers = BlockNumbers.of(entity);
-        return numbers == null || numbers.getCount() != NUMBERS ? null : new Pot(entity, container, numbers, kind);
+        return numbers == null || numbers.getCount() != NUMBERS && numbers.getCount() != NUMBERS_WITH_TOTAL ? null
+                : new Pot(entity, container, numbers, kind);
     }
 
     /** {@link #of}, or an empty pot of {@code kind} that holds nothing where there is none: what shows it never fails. */
@@ -230,7 +236,18 @@ public final class Pot {
         return entity instanceof StirredPot stirred ? stirred.handson$cooking() : null;
     }
 
-    /** Ticks the pot's own tick counts this serving cooked, of its {@link Kind#upstreamTime}. */
+    /** Whether the pot keeps its recipe's own time, as Farm &amp; Charm's does since 1.1.32. */
+    private boolean keepsTotal() {
+        return numbers.getCount() == NUMBERS_WITH_TOTAL;
+    }
+
+    /** Ticks the pot's own tick cooks one serving for: its recipe's where the pot keeps that, else its {@link Kind#upstreamTime}. */
+    public int total() {
+        int total = keepsTotal() ? numbers.get(TOTAL) : 0;
+        return total > 0 ? total : kind.upstreamTime();
+    }
+
+    /** Ticks the pot's own tick counts this serving cooked, of its {@link #total}. */
     public int time() {
         return numbers.get(TIME);
     }
@@ -247,7 +264,12 @@ public final class Pot {
     /** Whether something hot stands under the pot. */
     public boolean isHeated() {
         Level level = entity == null ? null : entity.getLevel();
-        return level != null && isHeated(level, entity.getBlockPos());
+        if (level == null || !isHeated(level, entity.getBlockPos())) {
+            return false;
+        }
+        // Since Farm & Charm 1.1.32 a campfire heats only while it burns.
+        BlockState under = level.getBlockState(entity.getBlockPos().below());
+        return !keepsTotal() || !under.is(BlockTags.CAMPFIRES) || under.getOptionalValue(BlockStateProperties.LIT).orElse(true);
     }
 
     public static boolean isHeated(Level level, BlockPos pos) {

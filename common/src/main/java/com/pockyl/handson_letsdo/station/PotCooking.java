@@ -290,7 +290,7 @@ public final class PotCooking {
             }
         }
         pot.setHeated(heated);
-        pot.setTime(servings > 0 ? 0 : Math.round(progress(pot) * (pot.kind().upstreamTime() - 1)));
+        pot.setTime(servings > 0 ? 0 : Math.round(progress(pot) * (pot.total() - 1)));
         pot.showState(heated, stirred && heated && servings <= 0);
         return true;
     }
@@ -302,7 +302,7 @@ public final class PotCooking {
     private void followOwnCooking(Pot pot) {
         int time = pot.time();
         if (time > 0) {
-            work = Math.max(work, time * (float) pot.kind().handTime() / pot.kind().upstreamTime());
+            work = Math.max(work, time * (float) pot.kind().handTime() / pot.total());
         } else if (ownTime > 0) {
             work = 0.0F;
         }
@@ -544,10 +544,16 @@ public final class PotCooking {
         if (!vessel.isEmpty()) {
             container.setItem(Pot.VESSEL_SLOT, vessel.copyWithCount(1));
         }
-        pot.setTime(pot.kind().upstreamTime() - 1);
+        int total = pot.total();
+        pot.setTime(total - 1);
         crafting = true;
         try {
             tickOwn(level);
+            if (container.getItem(Pot.OUTPUT_SLOT).isEmpty() && pot.total() != total) {
+                // The pot took up this recipe's own time in that tick and started counting anew: now it is a tick before done.
+                pot.setTime(pot.total() - 1);
+                tickOwn(level);
+            }
         } finally {
             crafting = false;
         }

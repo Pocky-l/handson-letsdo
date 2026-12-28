@@ -756,7 +756,7 @@ public final class OvenBehavior implements StationBehavior {
         models.forEach((nodeId, model) -> {
             if (!model.equals(drawnModels.get(nodeId))) {
                 drawnModels.put(nodeId, model);
-                view.node(nodeId).ifPresent(node -> node.setVisual(Visual.ofModel(model).withAnchor(anchorOf(nodeId))));
+                view.node(nodeId).ifPresent(node -> node.setVisual(Visual.ofModel(model).withAnchor(anchorOf(nodeId)).asLitAsBlock()));
             }
         });
     }

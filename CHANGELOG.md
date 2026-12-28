@@ -4,6 +4,11 @@ All notable changes to this mod are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1+1.21.1]
+### Fixed
+- With [Farm & Charm](https://www.curseforge.com/minecraft/mc-mods/lets-do-farm-charm) 1.1.32 the cooking pot and the roaster are stations again. Before, their usual screens opened.
+- With Farm & Charm 1.1.32 the stove shows its open oven behind the door again, not a second shut door.
+
 ## [1.4.0+1.21.1] - 2026-12-25
 ### Added
 - [Beach Party](https://www.curseforge.com/minecraft/mc-mods/lets-do-beachparty)'s palm bar is a station: ingredients thrown into an open cocktail shaker, the shaker shaken by hand and the drink poured into the glass beside it.

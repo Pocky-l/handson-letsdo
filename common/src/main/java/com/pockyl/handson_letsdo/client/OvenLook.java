@@ -4,7 +4,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.joml.Vector3f;
+
+import com.pockyl.handson_letsdo.HandsOnLetsDo;
 
 import java.util.Map;
 
@@ -53,6 +56,12 @@ record OvenLook(Door door, float doorOpen, float doorTime, float trayOut, float 
     @FunctionalInterface
     interface Models {
         Models NONE = (state, burning, doorShut) -> Map.of();
+        /**
+         * Farm &amp; Charm's stove since 1.1.32, which has a door of its own (the block state {@code open}): its burning front shows
+         * that door shut, and the front with the mouth open is another texture. The older one's burning front has no door.
+         */
+        Models STOVE = (state, burning, doorShut) -> Map.of("body", HandsOnLetsDo.id(state.hasProperty(BlockStateProperties.OPEN)
+                ? "diegesis/stove/body_open" : "diegesis/stove/body"));
 
         Map<String, ResourceLocation> of(BlockState state, boolean burning, boolean doorShut);
     }
@@ -66,7 +75,7 @@ record OvenLook(Door door, float doorOpen, float doorTime, float trayOut, float 
      */
     static final OvenLook STOVE = new OvenLook(Door.SIDE, 105.0F, 0.4F, 7.0F, 0.4F, new float[] {3.3F, 0.0F, -3.3F},
             new float[] {0.5F, 0.5F, 0.5F}, 0.3F, 0.21F, new Vector3f(8.0F, 10.0F, -1.0F), new Vector3f(8.0F, 16.4F, 6.5F),
-            SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_DOOR_CLOSE, new String[] {"oven"}, Models.NONE, false, false, 0xFF4A3C36, true);
+            SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_DOOR_CLOSE, new String[] {"oven"}, Models.STOVE, false, false, 0xFF4A3C36, true);
 
     /**
      * Candlelight's stoves of stone: Farm &amp; Charm's stove in other blocks, each with its own scene of its front (its door, the cold
